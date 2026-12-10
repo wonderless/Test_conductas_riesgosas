@@ -151,7 +151,7 @@ export const TestForm = () => {
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-xl p-4 md:p-6">
-        <div className="bg-celeste p-4 md:p-8 rounded-lg shadow-lg mb-4 md:mb-6">
+        <div className="bg-white p-4 md:p-8 rounded-lg shadow-lg mb-4 md:mb-6">
           <h2 className="text-lg md:text-xl font-medium mb-4 md:mb-6 min-h-0 md:min-h-[80px] flex items-center">
             {currentQuestion + 1}. {currentQuestionData.text}
           </h2>
@@ -172,7 +172,7 @@ export const TestForm = () => {
                   key={option.value}
                   className={`flex-1 w-0 flex flex-col items-center text-center gap-1 px-1 py-3 rounded-lg cursor-pointer border transition-colors ${
                     isSelected
-                      ? "border-green-600 bg-green-50"
+                      ? "border-azul bg-azul-claro"
                       : "border-gray-200 hover:bg-gray-50"
                   }`}
                 >
@@ -182,7 +182,7 @@ export const TestForm = () => {
                     value={option.value}
                     checked={isSelected}
                     onChange={() => handleAnswerChange(option.value)}
-                    className="w-4 h-4 text-blue-600"
+                    className="w-4 h-4 text-azul"
                     // Nombre accesible explícito. Sin él sale de concatenar
                     // los dos <span> de al lado, y entonces depende de cómo
                     // el navegador junte "3" y "A veces": un lector de
@@ -218,7 +218,7 @@ export const TestForm = () => {
             <button
               onClick={goToNextQuestion}
               disabled={!isAnswered}
-              className="px-4 md:px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700
+              className="px-4 md:px-6 py-2 bg-azul text-white rounded-lg hover:bg-azul-oscuro
                       transition-colors font-medium disabled:opacity-50
                       disabled:cursor-not-allowed text-sm md:text-base"
             >
@@ -228,7 +228,7 @@ export const TestForm = () => {
             <button
               onClick={handleSubmit}
               disabled={!isAnswered || isSubmitting}
-              className="px-4 md:px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700
+              className="px-4 md:px-6 py-2 bg-azul text-white rounded-lg hover:bg-azul-oscuro
                       transition-colors font-medium disabled:opacity-50
                       disabled:cursor-not-allowed text-sm md:text-base"
             >

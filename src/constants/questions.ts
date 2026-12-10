@@ -99,15 +99,8 @@ export const TOTAL_THRESHOLDS: LevelThresholds = {
   max: 104,
 }
 
-// Qué abre el plan de actividades. PROVISIONAL: el documento de la escala solo
-// trae los ítems y los cortes, y el programa de intervención todavía no ha
-// llegado. Mientras tanto se sigue la misma lógica que el sistema de origen,
-// dada la vuelta porque aquí lo preocupante es puntuar alto: un dominio en
-// nivel ALTO abre plan, y dentro de él una actividad por cada ítem respondido
-// con 3 (casi siempre) o 4 (siempre). Cuando llegue el programa hay que
-// confirmar las dos cosas contra él.
-//
-// Con el catálogo de recomendaciones vacío, en la práctica no se abre ninguna.
+// Qué abre el plan de actividades: un dominio en nivel ALTO, y dentro de él una
+// actividad por cada ítem respondido con 3 (casi siempre) o 4 (siempre).
 export const INTERVENTION_LEVEL = "ALTO" as const
 export const ITEM_INTERVENTION_MIN_SCORE = 3
 

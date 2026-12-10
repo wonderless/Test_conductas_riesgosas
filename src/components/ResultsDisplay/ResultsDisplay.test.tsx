@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 //
-// La pantalla de resultados en los tres casos que importan: nada en riesgo, un
-// dominio en riesgo sin programa cargado y un dominio en riesgo con programa.
-// El último usa un catálogo de mentira, porque el real está vacío hasta que
-// llegue el programa de intervención.
+// La pantalla de resultados en los casos que importan: nada en riesgo, un
+// dominio en riesgo con el catálogo vacío y un dominio en riesgo con programa,
+// tanto con un catálogo de mentira como con el real.
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MODES, MODE_LABELS, modeQuestions, questions } from "@/constants/questions";
 import type { Answers } from "@/lib/scoring";
+import { MODE_INTERPRETATIONS } from "@/constants/interpretations";
 import { catalogoDePrueba } from "@/test/catalogoDePrueba";
 import { ResultsDisplay } from "./ResultsDisplay";
 
@@ -96,7 +96,7 @@ describe("ResultsDisplay", () => {
     expect(datos.testResults.total).toEqual({ score: 0, level: "BAJO" });
   });
 
-  it("con un dominio en riesgo y sin programa: alarma, sin medalla, sin plan vacío ni segundo intento", async () => {
+  it("con un dominio en riesgo y el catálogo vacío: alarma, sin medalla, sin plan vacío ni segundo intento", async () => {
     simulado.userData = { answers: sustanciasEnAlto() };
     render(<ResultsDisplay userId="u1" />);
 
@@ -140,5 +140,36 @@ describe("ResultsDisplay", () => {
       )
     ).toBeDefined();
     expect(screen.queryByRole("button", { name: "Realizar Test Otra Vez" })).toBeNull();
+  });
+  it("con el catálogo real: plan del ítem 1 con los ejercicios del documento e interpretaciones", async () => {
+    const real = await vi.importActual<
+      typeof import("@/constants/recommendations")
+    >("@/constants/recommendations");
+    Object.assign(catalogo, real.allRecommendations);
+    simulado.userData = { answers: sustanciasEnAlto() };
+    render(<ResultsDisplay userId="u1" />);
+
+    expect(
+      await screen.findByText("Orientaciones y recomendaciones a seguir")
+    ).toBeDefined();
+
+    // El plan del primer ítem de sustancias, con el enunciado del instrumento y
+    // el primer ejercicio del día 1 tal como lo trae el documento.
+    const plan = real.allRecommendations.sustancias[0];
+    const [primera] = plan.days[0].activities;
+    expect(screen.getByRole("heading", { name: plan.title })).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Día 1 de 2" })).toBeDefined();
+    expect(screen.getByRole("heading", { name: primera.title! })).toBeDefined();
+    const [bloque] = primera.cuerpo;
+    expect(bloque.tipo === "parrafo" && screen.getByText(bloque.texto)).toBeTruthy();
+
+    // En Orientaciones cada dominio muestra la interpretación de su nivel:
+    // sustancias la del ALTO y el resto, todo en 0, la del BAJO.
+    expect(
+      screen.getAllByText(MODE_INTERPRETATIONS.sustancias!.ALTO!.description).length
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getAllByText(MODE_INTERPRETATIONS.finanzas!.BAJO!.description).length
+    ).toBeGreaterThan(0);
   });
 });

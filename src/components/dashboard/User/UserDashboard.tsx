@@ -76,7 +76,7 @@ const UserDashboard = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen p-4">
-        <div className="p-6 w-full max-w-lg bg-celeste rounded-xl shadow-md flex flex-col items-center">
+        <div className="p-6 w-full max-w-lg bg-white rounded-xl shadow-md flex flex-col items-center">
           <p className="text-black">Cargando...</p>
         </div>
       </div>
@@ -85,7 +85,7 @@ const UserDashboard = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="bg-celeste p-8 rounded-lg shadow-md w-full max-w-md">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
       
       {/* Sign Out Button */}
       <div className="flex justify-end mb-4">
@@ -99,7 +99,7 @@ const UserDashboard = () => {
         </button>
       </div>
 
-      <h1 className="text-center text-2xl font-bold mb-4">
+      <h1 className="text-center text-2xl font-bold mb-4 text-ambar">
         Programa de evaluación y orientación de conductas riesgosas
       </h1>
 
@@ -143,7 +143,7 @@ const UserDashboard = () => {
 
             <button
               onClick={handleStartTest}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+              className="px-4 py-2 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition"
             >
               {estado.tipo === "puede-repetir"
                 ? "Realizar el test otra vez"
@@ -159,7 +159,7 @@ const UserDashboard = () => {
         <div className="flex justify-center">
           <button
             onClick={() => router.push("/results")}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+            className="px-4 py-2 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition"
           >
             Ver mis resultados
           </button>

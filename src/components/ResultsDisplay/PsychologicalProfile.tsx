@@ -44,8 +44,8 @@ const PsychologicalProfile: React.FC<Props> = ({
   );
 
   return (
-    <div className="mb-6 sm:mb-8 bg-celeste p-4 sm:p-6 rounded-lg shadow-lg w-full">
-      <h2 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4">
+    <div className="mb-6 sm:mb-8 bg-white p-4 sm:p-6 rounded-lg shadow-lg w-full">
+      <h2 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 text-ambar">
         Perfil de conductas riesgosas
       </h2>
 
@@ -80,7 +80,7 @@ const PsychologicalProfile: React.FC<Props> = ({
       <div className="overflow-x-auto">
         <table className="w-full border-collapse border-2 border-black text-xs sm:text-sm">
           <thead>
-            <tr className="bg-mi-color-rgb text-white">
+            <tr className="bg-azul text-white">
               <th className="py-2 sm:py-3 px-2 sm:px-4 text-left border-2 border-black">
                 Dominio
               </th>
@@ -131,7 +131,7 @@ const PsychologicalProfile: React.FC<Props> = ({
 
       {/* Comparativa en porcentaje del máximo de cada dominio. */}
       <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-white rounded-lg border border-gray-200">
-        <p className="font-medium text-blue-800 text-sm sm:text-base mb-3">
+        <p className="font-medium text-azul-oscuro text-sm sm:text-base mb-3">
           Comparativa entre dominios
         </p>
 

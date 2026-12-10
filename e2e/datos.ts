@@ -31,8 +31,8 @@ export const ETIQUETA_DE_PUNTAJE: Record<number, string> = {
 };
 
 // Respuestas que dejan el dominio de sustancias en ALTO —sus cuatro ítems en
-// 4— y los demás en BAJO, con todo en 0. Mientras el programa de intervención
-// no esté cargado, ese dominio en riesgo no abre actividades.
+// 4— y los demás en BAJO, con todo en 0: abre las cuatro recomendaciones de
+// sustancias.
 export const respuestaPara = (id: number): number =>
   modeQuestions.sustancias.includes(id) ? 4 : 0;
 

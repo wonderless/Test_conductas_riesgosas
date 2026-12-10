@@ -60,8 +60,8 @@ export default function Redirect({
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-mi-color-rgb">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-100"></div>
+      <div className="flex items-center justify-center min-h-screen bg-crema">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-azul"></div>
       </div>
     );
   }
@@ -71,10 +71,10 @@ export default function Redirect({
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-mi-color-rgb">
+    <div className="flex items-center justify-center min-h-screen bg-crema">
       <div className="text-center">
-        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-gray-100 mx-auto mb-4"></div>
-        <p className="text-gray-100">Redirigiendo...</p>
+        <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-azul mx-auto mb-4"></div>
+        <p className="text-gray-700">Redirigiendo...</p>
       </div>
     </div>
   );

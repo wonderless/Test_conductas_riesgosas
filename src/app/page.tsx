@@ -33,8 +33,8 @@ export default function ConsentPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen w-full px-4 py-10">
-      <div className="w-full max-w-lg bg-celeste text-mi-color-rgb rounded-2xl shadow-xl p-6 sm:p-8">
-        <h1 className="text-xl sm:text-2xl font-bold text-center mb-6">
+      <div className="w-full max-w-lg bg-white text-gray-900 rounded-2xl shadow-xl p-6 sm:p-8">
+        <h1 className="text-xl sm:text-2xl font-bold text-center mb-6 text-ambar">
           Programa de evaluación y orientación de conductas riesgosas
         </h1>
 
@@ -80,7 +80,7 @@ export default function ConsentPage() {
           disabled={!isChecked}
           className={`w-full mt-6 px-4 py-3 text-white rounded-lg font-medium transition-colors ${
             isChecked
-              ? "bg-blue-600 hover:bg-blue-700"
+              ? "bg-azul hover:bg-azul-oscuro"
               : "bg-gray-400 cursor-not-allowed"
           }`}
           onClick={handleConsent}

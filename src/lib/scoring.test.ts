@@ -21,8 +21,8 @@ import {
   questions,
 } from "@/constants/questions";
 
-// El catálogo real está vacío hasta que llegue el programa; para probar qué
-// actividades se abren se usa uno de mentira con una recomendación por ítem.
+// Para probar qué actividades se abren se usa un catálogo de mentira, con una
+// recomendación por ítem, que no cambia cuando se retoca el programa real.
 vi.mock("@/constants/recommendations", async () => {
   const { catalogoDePrueba } = await import("@/test/catalogoDePrueba");
   return { allRecommendations: catalogoDePrueba() };

@@ -169,19 +169,19 @@ export default function ListaUsers() {
       <div className="flex justify-end mb-8">
         <div className="bg-white rounded-lg p-4 shadow-md">
           <h3 className="text-lg font-semibold mb-2">Código de Invitación:</h3>
-          <p className="text-2xl font-bold text-blue-600">{adminCode}</p>
+          <p className="text-2xl font-bold text-azul">{adminCode}</p>
         </div>
       </div>
 
       {/* Users Table */}
       <div className="bg-gray-50 rounded-lg shadow-md overflow-x-auto">
         <table className="w-full table-auto">
-          <thead className="bg-mi-color-rgb">
+          <thead className="bg-ambar">
             <tr>
               {["Email", "Nombre", "Sexo"].map((titulo) => (
                 <th
                   key={titulo}
-                  className="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider"
                 >
                   {titulo}
                 </th>
@@ -190,15 +190,15 @@ export default function ListaUsers() {
                 <th
                   key={mode}
                   title={MODE_LABELS[mode]}
-                  className="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                  className="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider"
                 >
                   {MODE_SHORT_LABELS[mode]}
                 </th>
               ))}
-              <th className="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">
                 Total
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-900 uppercase tracking-wider">
                 Tiempo
               </th>
             </tr>

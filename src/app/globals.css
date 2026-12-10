@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff; /* blanco fijo */
+  --background: #FAF5F0; /* fondo crema cálido */
   --foreground: #171717; /* negro oscuro fijo */
 }
 

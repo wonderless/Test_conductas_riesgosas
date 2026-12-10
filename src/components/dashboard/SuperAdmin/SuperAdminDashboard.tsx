@@ -56,7 +56,7 @@ const SuperAdminDashboard = () => {
       <div className="md:hidden fixed top-4 left-4 z-50">
         <button 
           onClick={() => setSidebarOpen(!sidebarOpen)} 
-          className="text-white bg-mi-color-rgb p-2 rounded"
+          className="text-white bg-azul p-2 rounded"
           aria-label="Toggle menu"
         >
           <Menu size={24} />
@@ -67,7 +67,7 @@ const SuperAdminDashboard = () => {
       <div
         ref={sidebarRef}
         className={`
-          fixed top-0 left-0 h-full bg-mi-color-rgb text-white z-40 transform 
+          fixed top-0 left-0 h-full bg-ambar text-gray-900 z-40 transform 
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
           transition-transform duration-300
           md:static md:translate-x-0 md:w-auto md:min-w-52
@@ -79,8 +79,8 @@ const SuperAdminDashboard = () => {
             {["Administradores creados"].map((option) => (
               <li
                 key={option}
-                className={`p-3 cursor-pointer rounded-lg hover:bg-gray-700 ${
-                  selectedOption === option ? "bg-gray-600" : ""
+                className={`p-3 cursor-pointer rounded-lg hover:bg-ambar-oscuro ${
+                  selectedOption === option ? "bg-ambar-oscuro font-semibold" : ""
                 }`}
                 onClick={() => {
                   setSelectedOption(option);
@@ -94,10 +94,10 @@ const SuperAdminDashboard = () => {
         </div>
 
         {/* Sign Out Button */}
-        <div className="p-5 border-t border-gray-600">
+        <div className="p-5 border-t border-gray-900/20">
           <button
             onClick={handleSignOut}
-            className="w-full flex items-center gap-2 p-3 text-left hover:bg-gray-700 rounded-lg transition-colors"
+            className="w-full flex items-center gap-2 p-3 text-left hover:bg-ambar-oscuro rounded-lg transition-colors"
           >
             <LogOut size={20} />
             Cerrar Sesión
@@ -106,7 +106,7 @@ const SuperAdminDashboard = () => {
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 p-10 bg-celeste overflow-y-auto md:ml-0">{renderContent()}</div>
+      <div className="flex-1 p-10 bg-crema overflow-y-auto md:ml-0">{renderContent()}</div>
     </div>
   );
 };

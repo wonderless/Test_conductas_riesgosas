@@ -217,7 +217,7 @@ const NavegacionPreguntas = memo<NavegacionProps>(
     const estilo = (activo: boolean, color: string) =>
       `w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
         activo
-          ? `${color} text-white`
+          ? color
           : "bg-gray-400 text-gray-200 cursor-not-allowed"
       }`;
 
@@ -230,7 +230,7 @@ const NavegacionPreguntas = memo<NavegacionProps>(
           disabled={prevIndex === null}
           className={estilo(
             prevIndex !== null,
-            "bg-yellow-600 hover:bg-yellow-700"
+            "bg-ambar hover:bg-ambar-oscuro text-gray-900"
           )}
         >
           Anterior
@@ -242,7 +242,7 @@ const NavegacionPreguntas = memo<NavegacionProps>(
           disabled={nextIndex === null}
           className={estilo(
             nextIndex !== null,
-            "bg-green-600 hover:bg-green-700"
+            "bg-azul hover:bg-azul-oscuro text-white"
           )}
         >
           Siguiente
@@ -356,7 +356,7 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
   if (hasCountdown) {
     const frase = fraseMotivacional(modeKey as Mode, recommendation.id);
     return (
-      <div className="bg-blue-50 p-4 sm:p-6 rounded-lg border border-blue-200">
+      <div className="bg-ambar-claro p-4 sm:p-6 rounded-lg border border-ambar">
         <div className="text-center">
           <h3 className="text-lg sm:text-xl font-bold text-green-700 mb-3 sm:mb-4">
             ¡Felicidades!
@@ -369,7 +369,7 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
               toda la espera hasta el día siguiente. Sin frases cargadas no se
               muestra el recuadro. */}
           {frase && (
-            <p className="mx-auto max-w-xl mb-4 sm:mb-6 rounded-lg bg-white/80 border border-blue-100 px-4 py-3 text-base sm:text-lg italic text-gray-800">
+            <p className="mx-auto max-w-xl mb-4 sm:mb-6 rounded-lg bg-white/80 border border-ambar/40 px-4 py-3 text-base sm:text-lg italic text-gray-800">
               {frase}
             </p>
           )}
@@ -377,7 +377,7 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
             Las actividades del Día {diaVisible + 1} estarán
             disponibles en:
           </p>
-          <div className="text-2xl sm:text-3xl font-bold text-blue-700 mb-4 sm:mb-6">
+          <div className="text-2xl sm:text-3xl font-bold text-azul mb-4 sm:mb-6">
             <CountdownDisplay
               countdownStartTime={currentProgress.countdownStartTime!}
               onComplete={() => onCountdownComplete(modeKey, recommendation.id)}
@@ -404,9 +404,11 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
 
       {currentActivity && (
         <div className="mb-4 sm:mb-6">
-          <h4 className="text-base sm:text-lg font-semibold mb-2">
-            {currentActivity.title}
-          </h4>
+          {currentActivity.title && (
+            <h4 className="text-base sm:text-lg font-semibold mb-2">
+              {currentActivity.title}
+            </h4>
+          )}
           <CuerpoDeActividad cuerpo={currentActivity.cuerpo} />
           {imagenDelEjercicio && (
             <ImagenDelEjercicio imagen={imagenDelEjercicio} />
@@ -415,7 +417,7 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
           <OptimizedButton
             onClick={() => onCompleteActivity(modeKey, recommendation.id)}
             disabled={completarBloqueado}
-            className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium text-sm sm:text-base disabled:opacity-60 disabled:hover:bg-green-600"
+            className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition-colors font-medium text-sm sm:text-base disabled:opacity-60 disabled:hover:bg-azul"
           >
             {isLastActivityOfDay
               ? "Culminar Día"
@@ -435,7 +437,7 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
         </div>
         <div className="w-full bg-gray-200 rounded-full h-2">
           <div
-            className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+            className="bg-azul h-2 rounded-full transition-all duration-300"
             style={{
               width: `${
                 ((indiceActividad + 1) /
@@ -1474,7 +1476,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
     Object.keys(recommendationStatus).length === 0
   ) {
     return (
-      <div className="text-center text-white text-sm sm:text-base">
+      <div className="text-center text-gray-700 text-sm sm:text-base">
         Cargando resultados y recomendaciones...
       </div>
     );
@@ -1482,11 +1484,11 @@ export const ResultsDisplay = ({ userId }: Props) => {
 
   return (
     <div className="w-full px-2 sm:px-4">
-      <h1 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 text-white">
+      <h1 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 text-ambar">
         Resultados: conductas riesgosas
       </h1>
 
-      <div className="text-center text-base sm:text-lg font-bold mb-4 sm:mb-6 bg-celeste rounded-lg border border-gray-300 p-3 sm:p-4 shadow-sm w-full">
+      <div className="text-center text-base sm:text-lg font-bold mb-4 sm:mb-6 bg-white rounded-lg border border-gray-300 p-3 sm:p-4 shadow-sm w-full">
         Total de conductas riesgosas&nbsp;&nbsp;
         <span className={getLevelColor(total.level)}>{total.level}</span>
         <span className="font-normal">
@@ -1540,7 +1542,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
         // Sin actividades que seguir: o ningún dominio salió en riesgo, o el
         // programa de los que sí salieron aún no está cargado.
         <div className="mt-8 p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl font-bold mb-3 text-gray-800">
+          <h2 className="text-2xl font-bold mb-3 text-ambar">
             Gracias por tu valiosa participación
           </h2>
           <p className="text-gray-700 text-base">
@@ -1551,7 +1553,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
         </div>
       ) : areAllModesCompleted() && hasRetakenTest ? (
         <div className="mt-8 p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl font-bold mb-3 text-gray-800">
+          <h2 className="text-2xl font-bold mb-3 text-ambar">
             Gracias por tu valiosa participación
           </h2>
           <p className="text-gray-700 text-base">
@@ -1563,7 +1565,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
         </div>
       ) : (
         <>
-          <h2 className="text-2xl sm:text-3xl font-bold text-center mt-6 mb-4 sm:mb-6 text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-center mt-6 mb-4 sm:mb-6 text-ambar">
             Orientaciones y recomendaciones a seguir
           </h2>
 
@@ -1594,14 +1596,14 @@ export const ResultsDisplay = ({ userId }: Props) => {
                     aria-current={esActual ? "true" : undefined}
                     className={`rounded-full transition-all ${
                       esActual ? "w-4 h-4 sm:w-5 sm:h-5" : "w-3 h-3 sm:w-4 sm:h-4"
-                    } ${pendientes > 0 ? "bg-amber-400" : "bg-green-500"} ${
-                      esActual ? "ring-2 ring-white ring-offset-2 ring-offset-mi-color-rgb" : "opacity-80 hover:opacity-100"
+                    } ${pendientes > 0 ? "bg-ambar" : "bg-green-500"} ${
+                      esActual ? "ring-2 ring-azul ring-offset-2 ring-offset-crema" : "opacity-80 hover:opacity-100"
                     }`}
                   />
                 );
               })}
             </div>
-            <p className="text-center text-white text-xs sm:text-sm">
+            <p className="text-center text-gray-700 text-xs sm:text-sm">
               Dominio {currentModeIndex + 1} de {MODES.length}:{" "}
               {MODE_LABELS[currentMode]}
             </p>
@@ -1711,7 +1713,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
           {currentModeData && currentModeStatus && (
             <div
               ref={tarjetaDelModoRef}
-              className="bg-celeste p-4 sm:p-6 rounded-lg shadow-lg w-full mb-4 sm:mb-6 scroll-mt-4"
+              className="bg-white p-4 sm:p-6 rounded-lg shadow-lg w-full mb-4 sm:mb-6 scroll-mt-4"
             >
               <h3 className="text-lg sm:text-xl mb-3 sm:mb-4">
                 {MODE_LABELS[currentMode]}
@@ -1820,20 +1822,20 @@ export const ResultsDisplay = ({ userId }: Props) => {
               className={`w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                 currentModeIndex === 0
                   ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                  : "bg-blue-600 text-white hover:bg-blue-700"
+                  : "bg-azul text-white hover:bg-azul-oscuro"
               }`}
             >
               Dominio anterior
             </button>
 
-            <div className="text-center text-white text-xs sm:text-sm">
+            <div className="text-center text-gray-700 text-xs sm:text-sm">
               {/* El mensaje habla solo de ESTE dominio. Decía "Modo completado -
                   Puedes continuar", y con un aviso de pendientes justo encima
                   se leía como "ya has terminado todo": es la misma señal falsa
                   de remate que hacía creer el programa acabado. */}
               {isCurrentModeCompleted() ? (
                 <div className="mb-2">
-                  <span className="text-green-400">
+                  <span className="text-green-700">
                     ✓ Este dominio no tiene actividades pendientes
                   </span>
                 </div>
@@ -1846,7 +1848,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
               className={`w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                 currentModeIndex === MODES.length - 1
                   ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                  : "bg-green-600 text-white hover:bg-green-700"
+                  : "bg-azul text-white hover:bg-azul-oscuro"
               }`}
             >
               Dominio siguiente
@@ -1866,7 +1868,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
                   acaba de cumplirla. */}
               <button
                 onClick={handleResetTest}
-                className="bg-blue-600 text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg hover:bg-blue-700 transition-colors text-base sm:text-lg font-medium"
+                className="bg-azul text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg hover:bg-azul-oscuro transition-colors text-base sm:text-lg font-medium"
               >
                 Realizar Test Otra Vez
               </button>
@@ -1951,7 +1953,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
               <button
                 onClick={submitAllFeedback}
                 disabled={enviandoRetroalimentacion}
-                className="px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 sm:px-4 py-2 bg-azul text-white rounded-md hover:bg-azul-oscuro transition-colors text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {enviandoRetroalimentacion
                   ? "Enviando…"

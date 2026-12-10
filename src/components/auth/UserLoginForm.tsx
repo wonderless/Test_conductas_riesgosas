@@ -36,8 +36,8 @@ export default function UserLoginForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="bg-celeste p-8 rounded-lg shadow-md w-full max-w-md">
-      <h2 className="text-2xl font-bold text-center mb-6">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+      <h2 className="text-2xl font-bold text-center mb-6 text-ambar">
         Iniciar Sesión como Estudiante
       </h2>
 
@@ -60,7 +60,7 @@ export default function UserLoginForm() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azul"
             required
             disabled={loading}
           />
@@ -78,7 +78,7 @@ export default function UserLoginForm() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azul"
             required
             disabled={loading}
           />
@@ -88,7 +88,7 @@ export default function UserLoginForm() {
           <button
             type="button"
             onClick={handleResetPassword}
-            className="text-sm text-blue-500 hover:underline"
+            className="text-sm text-azul hover:underline"
             disabled={loading}
           >
             ¿Olvidaste tu contraseña?
@@ -98,7 +98,7 @@ export default function UserLoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className={`w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+          className={`w-full bg-azul text-white py-2 px-4 rounded-md hover:bg-azul-oscuro focus:outline-none focus:ring-2 focus:ring-azul focus:ring-offset-2 ${
             loading ? "opacity-50 cursor-not-allowed" : ""
           }`}
         >

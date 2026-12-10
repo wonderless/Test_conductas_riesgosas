@@ -15,25 +15,24 @@ El nivel de cada dominio sale de **sumar** los puntajes de sus ítems. Los
 dominios en nivel alto abrirán un plan de actividades de **dos días**, con el
 segundo día bloqueado durante 12 horas.
 
-La aplicación parte del sistema del test de afrontamiento a la tensión
-académica, del mismo equipo, y conserva toda su mecánica: registro por
-invitación, dos intentos, plan de actividades, panel del administrador y
-exportación a Excel.
+Incluye registro por invitación, dos intentos del test, plan de actividades,
+panel del administrador y exportación a Excel.
 
-## Estado: falta el programa de intervención
+## Estado
 
-El documento de la escala trae solo los ítems, la consigna y la tabla de
-calificación. **Faltan el programa de intervención, la interpretación de cada
-nivel y las frases motivacionales.** Mientras no lleguen:
+El programa de intervención está cargado desde el documento *Recomendaciones -
+Conductas Riesgosas Revisado y aportes Dr. Grajeda*: los planes de dos días de
+los 26 ítems, con sus preguntas de retroalimentación
+(`src/constants/recommendations.ts`), y la interpretación de cada nivel por
+dominio (`src/constants/interpretations.ts`).
 
-- `src/constants/recommendations.ts`, `interpretations.ts` y
-  `frasesMotivacionales.ts` están **vacíos**, con los tipos y las instrucciones
-  de carga ya escritos.
-- **Nadie recibe actividades.** Quien tiene un dominio en riesgo ve sus
-  resultados y un mensaje de agradecimiento, no un plan vacío.
-- **Nadie tiene segundo intento**, porque el segundo intento existe para medir
-  el efecto de las actividades (ver *Los dos intentos del test*).
-- Las pantallas muestran puntaje y nivel sin texto de interpretación debajo.
+El documento no trae, y por tanto siguen sin texto:
+
+- La interpretación de los tres niveles del dominio de **autoagresión** y la del
+  **total**.
+- Las **frases motivacionales** de la espera entre días
+  (`frasesMotivacionales.ts`, vacío): mientras falten, la espera no muestra
+  frase.
 
 Queda pendiente además, para que lo decida el equipo:
 
@@ -44,8 +43,8 @@ Queda pendiente además, para que lo decida el equipo:
   de programa, segundo intento— los escribió el equipo técnico y conviene que
   los revise el equipo de psicología.
 - La lista de autores del panel del participante
-  (`src/components/dashboard/User/UserDashboard.tsx`) es la del test de
-  afrontamiento; el documento de la escala solo dice "Grajeda et al.".
+  (`src/components/dashboard/User/UserDashboard.tsx`) está por confirmar; el
+  documento de la escala solo dice "Grajeda et al.".
 
 ## Stack
 
@@ -61,9 +60,8 @@ Queda pendiente además, para que lo decida el equipo:
 | Exportación | XLSX (solo escritura) |
 | Hosting | Vercel |
 
-El proyecto de Firebase es `test-conductas-riesgosas`, **distinto** del de la
-aplicación de afrontamiento (`nuevo-psicologia`): participantes,
-administradores y reglas no se mezclan.
+El proyecto de Firebase es `test-conductas-riesgosas`. Participantes,
+administradores y reglas viven solo en él.
 
 ## El instrumento
 
@@ -86,9 +84,7 @@ Hay una prueba que comprueba que los 26 ítems están repartidos, sin duplicados
 y sin ninguno suelto.
 
 **En el código cada dominio se llama `mode`** (`Mode`, `MODES`,
-`modeQuestions`, `MODE_LABELS`). El nombre viene del sistema de origen, donde
-las subescalas eran "modos de afrontamiento"; en pantalla siempre se dice
-"dominio". Cada dominio tiene además un nombre corto (`MODE_SHORT_LABELS`) para
+`modeQuestions`, `MODE_LABELS`); en pantalla siempre se dice "dominio". Cada dominio tiene además un nombre corto (`MODE_SHORT_LABELS`) para
 las cabeceras de las tablas del administrador y las columnas del Excel.
 
 ### Los cortes de nivel
@@ -123,9 +119,7 @@ su respuesta se descarta. Hay una prueba del formulario que lo vigila.
 
 ## El plan de actividades
 
-La regla de qué abre actividades es **provisional**, a confirmar cuando llegue
-el programa. Es la del sistema de origen, dada la vuelta porque aquí lo
-preocupante es puntuar alto:
+La regla de qué abre actividades es esta:
 
 - Solo los dominios en nivel **ALTO** abren plan (`INTERVENTION_LEVEL`).
 - Dentro de un dominio alto se abre una actividad por cada ítem respondido con
@@ -143,8 +137,7 @@ gente quedaría atascada por un ejercicio suelto en un dominio que salió bien.
 
 Un dominio en ALTO tiene siempre al menos un ítem en 3 o 4: con todos en 2 o
 menos no se llega al corte (4·2 = 8 < 12, 5·2 = 10 < 14). Hay una prueba que lo
-fija, para que nadie vea un dominio en rojo y a la vez "no tienes actividades"
-una vez cargado el programa.
+fija, para que nadie vea un dominio en rojo y a la vez "no tienes actividades".
 
 Cada actividad son **dos días**, y cada día uno o varios ejercicios. Al terminar
 los del día 1 arranca una espera de **12 horas** antes de abrir el día 2, en
@@ -158,10 +151,11 @@ Durante esa espera se muestra una frase motivacional, cuando las haya cargadas.
 Al completar los dos días se abren las preguntas de retroalimentación de esa
 recomendación; una recomendación sin preguntas se cierra sin abrir el cuadro.
 
-### Cargar el programa cuando llegue
+### Retocar el programa
 
-`recommendations.ts` explica en su cabecera la forma de cada recomendación. Lo
-que hay que respetar:
+El catálogo se generó del documento del programa y desde entonces se edita a
+mano. `recommendations.ts` explica en su cabecera la forma de cada
+recomendación. Lo que hay que respetar:
 
 **El texto es el del documento, palabra por palabra.** Son ejercicios clínicos y
 una paráfrasis los altera.
@@ -173,6 +167,10 @@ tenga o no su plan. Hay una prueba que lo exige.
 **El `title` de cada recomendación es el enunciado de su ítem en
 `questions.ts`**, con `id` `recItemN` y claves de retroalimentación `itemNQ1`,
 `itemNQ2`…; hay pruebas para las tres cosas.
+
+**El título de cada ejercicio es la etiqueta que el documento pone delante de
+los dos puntos** ("Ejercicio de reestructuración cognitiva: …"). Los pocos
+ejercicios que no la traen van sin título, en lugar de con uno inventado.
 
 **El cuerpo de cada ejercicio es una sucesión de bloques**, no una cadena:
 `{ tipo: "parrafo" }` y `{ tipo: "lista" }`, para conservar las viñetas.
@@ -186,10 +184,8 @@ la tabla del perfil añade sola la columna *Interpretación* en cuanto hay algun
 Las frases van en `frasesMotivacionales.ts`, sin las comillas que las rodeen en
 el documento.
 
-Después de cargarlo hay que revisar dos cosas que hoy no se pueden probar:
-confirmar la regla provisional de arriba contra el programa y recorrer el plan
-en el navegador. La prueba extremo a extremo del participante tiene anotado el
-tramo que hay que volver a añadir.
+La prueba extremo a extremo del participante recorre el plan del ítem 1: día
+1, espera, recarga y día 2, hasta la retroalimentación.
 
 ### Sonidos, celebraciones y medalla
 
@@ -281,7 +277,7 @@ intento su contenido se copia a `recommendationProgress1` y se vacía, para que 
 panel arranque limpio sin perder la evidencia de qué hizo la persona entre un
 test y otro.
 
-### Tres errores del sistema de origen que no hay que reintroducir
+### Tres errores que no hay que reintroducir
 
 **`hasRetakenTest` se escribe al ENVIAR el test, no al empezarlo**, en la misma
 operación que las respuestas. Cuando se marcaba al abrir el formulario, quien lo
@@ -464,8 +460,8 @@ src/
 │   └── TestForm/                  # Cuestionario
 ├── constants/
 │   ├── questions.ts               # Los 26 ítems, los dominios, los cortes y la regla de intervención
-│   ├── recommendations.ts         # Actividades por ítem y día (vacío, pendiente)
-│   ├── interpretations.ts         # Interpretación por nivel (vacío, pendiente)
+│   ├── recommendations.ts         # Actividades por ítem y día
+│   ├── interpretations.ts         # Interpretación por nivel
 │   └── frasesMotivacionales.ts    # Frases de la espera entre días (vacío, pendiente)
 ├── contexts/AuthContext.tsx
 ├── lib/
@@ -559,11 +555,12 @@ rol (`Redirect`), el cuestionario (`TestForm`), el formulario de registro y la
 pantalla de resultados (`ResultsDisplay`). Los componentes se prueban en jsdom
 con Firebase simulado, así que no hace falta navegador ni conexión.
 
-Como el catálogo real está vacío, las pruebas del plan de actividades y del
-segundo intento usan uno de mentira (`src/test/catalogoDePrueba.ts`), con una
-recomendación por ítem. Las del catálogo real
-(`src/constants/recommendations.test.ts`) pasan hoy sin comprobar nada y
-empiezan a vigilar en cuanto se cargue el programa.
+Las pruebas del plan de actividades y del segundo intento usan un catálogo de
+mentira (`src/test/catalogoDePrueba.ts`), con una recomendación por ítem, para
+no depender de los retoques del programa. El catálogo real lo vigilan
+`src/constants/recommendations.test.ts` —un plan por ítem, dos días, tres
+preguntas, claves únicas— y un caso de `ResultsDisplay.test.tsx` que pinta su
+primer plan.
 
 ### Reglas de Firestore
 
@@ -574,7 +571,7 @@ npm run test:rules
 Comprueban `firestore.rules` contra el emulador de Firestore, con un proyecto
 `demo-conductas-riesgosas` que la CLI de Firebase nunca conecta con la nube: no
 tocan producción. Necesitan la CLI (`npm install -g firebase-tools`) y **Java 21
-o superior**, que el emulador exige. Lance estas pruebas antes de publicar
+o superior**, que el emulador exige, en una JVM HotSpot (Temurin, Oracle u OpenJDK): con OpenJ9 —IBM Semeru— el emulador de Firestore arranca pero falla en la primera petición. Lance estas pruebas antes de publicar
 cualquier cambio en las reglas.
 
 ### Extremo a extremo
@@ -589,9 +586,9 @@ motores Chromium, Firefox y WebKit, contra los emuladores de Auth y Firestore co
 el proyecto `demo-conductas-riesgosas`. Necesitan lo mismo que las reglas y los
 navegadores de Playwright (`npx playwright install chromium firefox webkit`).
 
-Mientras no haya programa, el recorrido del participante comprueba que un
-dominio en riesgo no abre un plan vacío ni el segundo intento. El tramo del plan
-—día 1, espera y día 2— se volverá a añadir al cargar el programa.
+El recorrido del participante incluye el plan del ítem 1 —día 1, espera de 5
+segundos, recarga, día 2 y retroalimentación— y comprueba que, con actividades
+pendientes, no se abre el segundo intento.
 
 Para hablar con los emuladores la aplicación tiene un modo de prueba. En el
 cliente lo activa `NEXT_PUBLIC_FIREBASE_EMULATORS=1`; en el servidor,

@@ -188,9 +188,9 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-mi-color-rgb flex flex-col items-center justify-center p-4">
-      <div className="bg-celeste p-8 rounded-lg shadow-md w-full max-w-md mx-auto my-8">
-        <h2 className="text-2xl font-bold text-center mb-6">
+    <div className="min-h-screen w-full bg-crema flex flex-col items-center justify-center p-4">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md mx-auto my-8">
+        <h2 className="text-2xl font-bold text-center mb-6 text-ambar">
           Registro de Usuario
         </h2>
 
@@ -205,8 +205,8 @@ export default function RegisterForm() {
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center ${
                 step === 1
-                  ? "bg-blue-500 text-white"
-                  : "bg-blue-100 text-blue-500"
+                  ? "bg-azul text-white"
+                  : "bg-azul-claro text-azul"
               }`}
             >
               1
@@ -215,8 +215,8 @@ export default function RegisterForm() {
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center ${
                 step === 2
-                  ? "bg-blue-500 text-white"
-                  : "bg-blue-100 text-blue-500"
+                  ? "bg-azul text-white"
+                  : "bg-azul-claro text-azul"
               }`}
             >
               2
@@ -492,7 +492,7 @@ export default function RegisterForm() {
                 className={`w-full py-2 px-4 rounded-md transition 
                             ${
                               isEmailValid
-                                ? "bg-blue-500 hover:bg-blue-600 text-white"
+                                ? "bg-azul hover:bg-azul-oscuro text-white"
                                 : "bg-gray-300 cursor-not-allowed"
                             }`}
               >
@@ -503,7 +503,7 @@ export default function RegisterForm() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={loading}
-                className={`bg-green-500 text-white py-2 px-4 rounded-md hover:bg-green-600 ${
+                className={`bg-azul text-white py-2 px-4 rounded-md hover:bg-azul-oscuro ${
                   loading ? "opacity-50 cursor-not-allowed" : ""
                 }`}
               >

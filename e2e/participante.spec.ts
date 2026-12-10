@@ -1,6 +1,7 @@
 // e2e/participante.spec.ts
 import { expect, test } from "@playwright/test";
 import { MODE_LABELS, questions } from "../src/constants/questions";
+import { allRecommendations } from "../src/constants/recommendations";
 import {
   ADMIN,
   CLAVE,
@@ -53,13 +54,8 @@ test("participante: registro, test y resultados", async ({ page }, testInfo) => 
       .click();
   }
 
-  // Resultados. El dominio de sustancias sale ALTO, pero el programa de
-  // intervención todavía no está cargado: no hay plan de actividades, y la
-  // pantalla lo dice en lugar de enseñar un plan vacío como completado.
-  //
-  // Cuando se cargue el programa, este tramo vuelve a recorrer el plan: el día
-  // 1, la espera hasta el día 2 —5 segundos en las pruebas, por
-  // NEXT_PUBLIC_UNLOCK_DELAY_SECONDS en playwright.config.ts— y la recarga.
+  // Resultados. El dominio de sustancias sale ALTO con sus cuatro ítems en 4,
+  // así que abre un plan con las cuatro recomendaciones de ese dominio.
   await esperarRuta(page, "/results");
   await expect(
     page.getByRole("heading", { name: "Resultados: conductas riesgosas" })
@@ -70,14 +66,58 @@ test("participante: registro, test y resultados", async ({ page }, testInfo) => 
   await expect(filaSustancias).toContainText("16 / 16");
   await expect(filaSustancias).toContainText("ALTO");
   await expect(
-    page.getByRole("heading", { name: "Gracias por tu valiosa participación" })
-  ).toBeVisible();
-  await expect(
     page.getByRole("heading", { name: "Orientaciones y recomendaciones a seguir" })
-  ).toHaveCount(0);
+  ).toBeVisible();
 
-  // Sin actividades no hay segundo intento: el panel solo ofrece ver los
-  // resultados.
+  // El plan del ítem 1: el día 1, la espera hasta el día 2 —5 segundos en las
+  // pruebas, por NEXT_PUBLIC_UNLOCK_DELAY_SECONDS en playwright.config.ts—, una
+  // recarga a mitad para comprobar que el progreso se guarda, y el día 2.
+  const plan = allRecommendations.sustancias[0];
+  const [dia1, dia2] = plan.days;
+  await page.getByRole("button", { name: "Seguir orientaciones" }).click();
+  await expect(page.getByRole("heading", { name: plan.title })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Día 1 de 2" })).toBeVisible();
+
+  const completarDia = async (actividades: typeof dia1.activities) => {
+    for (const [i, actividad] of actividades.entries()) {
+      if (actividad.title) {
+        await expect(
+          page.getByRole("heading", { name: actividad.title, exact: true })
+        ).toBeVisible();
+      }
+      const esLaUltima = i === actividades.length - 1;
+      await page
+        .getByRole("button", {
+          name: esLaUltima ? "Culminar Día" : "Marcar Actividad Completada",
+        })
+        .click();
+    }
+  };
+
+  await completarDia(dia1.activities);
+  await expect(
+    page.getByText("Has completado todas las actividades del Día 1.")
+  ).toBeVisible();
+
+  await page.reload();
+  await page.getByRole("button", { name: "Seguir orientaciones" }).click();
+  await expect(page.getByRole("heading", { name: "Día 2 de 2" })).toBeVisible({
+    timeout: 20_000,
+  });
+  await completarDia(dia2.activities);
+
+  // Al cerrar el día 2 se abren las preguntas de retroalimentación.
+  await expect(page.getByRole("heading", { name: "Retroalimentación" })).toBeVisible();
+  for (const pregunta of plan.feedbackQuestions) {
+    await page
+      .locator(`input[name="${pregunta.key}"][value="true"]`)
+      .check();
+  }
+  await page.getByRole("button", { name: "Enviar Retroalimentación" }).click();
+  await expect(page.getByRole("heading", { name: "Retroalimentación" })).toHaveCount(0);
+
+  // Quedan las otras tres recomendaciones del dominio: mientras haya
+  // actividades pendientes no hay segundo intento.
   await page.goto("/dashboard/user");
   await expect(page.getByRole("button", { name: "Ver mis resultados" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Iniciar Test" })).toHaveCount(0);

@@ -38,8 +38,8 @@ export default function AdminLoginForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="bg-celeste p-8 rounded-lg shadow-md w-full max-w-md">
-      <h2 className="text-2xl font-bold text-center mb-6">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+      <h2 className="text-2xl font-bold text-center mb-6 text-ambar">
         Iniciar Sesión como Administrador
       </h2>
 
@@ -62,7 +62,7 @@ export default function AdminLoginForm() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azul"
             required
           />
         </div>
@@ -79,7 +79,7 @@ export default function AdminLoginForm() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azul"
             required
           />
         </div>
@@ -88,7 +88,7 @@ export default function AdminLoginForm() {
           <button
             type="button"
             onClick={handleResetPassword}
-            className="text-sm text-blue-500 hover:underline"
+            className="text-sm text-azul hover:underline"
             disabled={loading}
           >
             ¿Olvidaste tu contraseña?
@@ -98,7 +98,7 @@ export default function AdminLoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className={`w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 transition duration-200 ${
+          className={`w-full bg-azul text-white py-2 px-4 rounded-md hover:bg-azul-oscuro transition duration-200 ${
             loading ? "opacity-50 cursor-not-allowed" : ""
           }`}
         >

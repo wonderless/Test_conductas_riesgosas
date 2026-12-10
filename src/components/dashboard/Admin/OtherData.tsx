@@ -260,7 +260,7 @@ export default function OtherData() {
   const th = (contenido: string, key: string) => (
     <th
       key={key}
-      className="px-4 py-3 text-left text-xs font-medium text-white uppercase"
+      className="px-4 py-3 text-left text-xs font-medium text-gray-900 uppercase"
     >
       {contenido}
     </th>
@@ -269,12 +269,12 @@ export default function OtherData() {
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold text-black">
+        <h1 className="text-2xl font-bold text-ambar">
           Datos Adicionales de Participantes
         </h1>
         <button
           onClick={handleExportToExcel}
-          className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700
+          className="px-6 py-2 bg-azul text-white rounded-lg hover:bg-azul-oscuro
                    transition-colors font-medium flex items-center gap-2"
         >
           <span>Exportar a Excel</span>
@@ -283,7 +283,7 @@ export default function OtherData() {
 
       <div className="bg-white rounded-lg shadow-md overflow-x-auto">
         <table className="w-full table-auto">
-          <thead className="bg-mi-color-rgb">
+          <thead className="bg-ambar">
             <tr>
               {encabezadosFijos.map((titulo) => th(titulo, titulo))}
               {["", " S"].map((sufijo) => (

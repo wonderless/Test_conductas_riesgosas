@@ -54,7 +54,7 @@ const Dialogo = ({
               className={`rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors ${
                 accion.peligrosa
                   ? "bg-red-600 hover:bg-red-700"
-                  : "bg-blue-600 hover:bg-blue-700"
+                  : "bg-azul hover:bg-azul-oscuro"
               }`}
             >
               {accion.texto}
@@ -330,7 +330,7 @@ const ListaAdmin: React.FC = () => {
 
   return (
     <div className="p-6">
-      <h2 className="text-2xl font-bold mb-4">Gestión de Administradores</h2>
+      <h2 className="text-2xl font-bold mb-4 text-ambar">Gestión de Administradores</h2>
 
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -355,7 +355,7 @@ const ListaAdmin: React.FC = () => {
         />
         <button 
           onClick={handleAddAdmin} 
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors"
+          className="bg-azul text-white px-4 py-2 rounded hover:bg-azul-oscuro transition-colors"
           disabled={loading}
         >
           Agregar
@@ -364,7 +364,7 @@ const ListaAdmin: React.FC = () => {
 
       <table className="w-full border-collapse border border-gray-300">
     <thead>
-      <tr className="bg-mi-color-rgb text-white">
+      <tr className="bg-ambar text-gray-900">
         <th className="border p-2">ID</th>
         <th className="border p-2">Correo</th>
         <th className="border p-2">Acciones</th>

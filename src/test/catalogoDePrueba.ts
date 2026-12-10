@@ -2,11 +2,10 @@
 //
 // Catálogo de recomendaciones de mentira, solo para las pruebas.
 //
-// El catálogo real está vacío hasta que llegue el programa de intervención, y
-// con él vacío no hay forma de probar el plan de actividades ni la regla del
-// segundo intento. Las pruebas que lo necesitan lo sustituyen por este con
-// `vi.mock("@/constants/recommendations", ...)`: una recomendación por ítem,
-// con la misma forma que tendrán las de verdad.
+// Las pruebas del plan de actividades y del segundo intento no dependen del
+// catálogo real, que se retoca a mano: lo sustituyen por este con
+// `vi.mock("@/constants/recommendations", ...)`. Una recomendación por ítem,
+// con la misma forma que las de verdad.
 import { MODES, modeQuestions, questionText, type Mode } from "@/constants/questions"
 import type { RecommendationItem } from "@/constants/recommendations"
 

@@ -21,7 +21,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <AuthProvider>
           <Redirect>
-            <main className="w-full min-h-screen bg-mi-color-rgb ">
+            <main className="w-full min-h-screen bg-crema ">
               {children}
             </main>
           </Redirect>

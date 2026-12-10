@@ -34,9 +34,9 @@ export default function ResetPassword() {
 
   return (
     <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="bg-celeste p-8 rounded-lg shadow-md w-full max-w-md">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
         <div>
-          <h2 className="text-2xl font-bold text-center mb-6">
+          <h2 className="text-2xl font-bold text-center mb-6 text-ambar">
             Restablecer Contraseña
           </h2>
           <p className="text-center text-sm text-gray-700 mb-6">
@@ -70,7 +70,7 @@ export default function ResetPassword() {
               type="email"
               autoComplete="email"
               required
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-azul"
               placeholder="Correo electrónico"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -81,7 +81,7 @@ export default function ResetPassword() {
           <button
             type="submit"
             disabled={loading}
-            className={`w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+            className={`w-full bg-azul text-white py-2 px-4 rounded-md hover:bg-azul-oscuro focus:outline-none focus:ring-2 focus:ring-azul focus:ring-offset-2 ${
               loading ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
@@ -91,7 +91,7 @@ export default function ResetPassword() {
           <div className="text-center">
             <a
               href="/home"
-              className="text-sm text-blue-500 hover:underline"
+              className="text-sm text-azul hover:underline"
             >
               Volver al inicio de sesión
             </a>

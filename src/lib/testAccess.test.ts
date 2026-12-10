@@ -9,9 +9,8 @@ import { getRecommendationsForMode, type Answers } from "@/lib/scoring";
 import { MODES, modeQuestions, questions } from "@/constants/questions";
 import { catalogoDePrueba } from "@/test/catalogoDePrueba";
 
-// El catálogo real está vacío hasta que llegue el programa. Aquí se sustituye
-// por uno que cada prueba puede llenar o vaciar: por defecto lleva una
-// recomendación de mentira por ítem.
+// El catálogo real se sustituye por uno que cada prueba puede llenar o vaciar:
+// por defecto lleva una recomendación de mentira por ítem.
 const catalogo = vi.hoisted(() => ({}) as Record<string, unknown[]>);
 vi.mock("@/constants/recommendations", () => ({ allRecommendations: catalogo }));
 
@@ -65,8 +64,9 @@ describe("evaluarAccesoAlTest", () => {
     expect(permiteEntrarAlTest(estado)).toBe(false);
   });
 
-  it("sin programa cargado, un dominio en riesgo no abre el segundo intento", () => {
-    // Con el catálogo vacío el plan tiene 0 actividades y 0 completadas. Contar
+  it("con un catálogo vacío, un dominio en riesgo no abre el segundo intento", () => {
+    // Así estuvo el sistema hasta que llegó el programa, y así quedaría si un
+    // dominio se vaciara. El plan tiene 0 actividades y 0 completadas. Contar
     // eso como "todas completadas" abría el segundo intento en el acto, sin
     // ninguna intervención que medir.
     for (const mode of MODES) catalogo[mode] = [];

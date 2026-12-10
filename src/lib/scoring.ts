@@ -121,8 +121,7 @@ export const itemsQueAbrenIntervencion = (
 //
 // Dos filtros encadenados: el dominio tiene que estar en el nivel que abre
 // plan y, dentro de él, se abre una recomendación por cada ítem que abre
-// actividad. Es la regla provisional de questions.ts, a confirmar con el
-// programa de intervención. Un dominio en cualquier otro nivel no abre nada,
+// actividad. Es la regla de questions.ts. Un dominio en cualquier otro nivel no abre nada,
 // aunque tenga algún ítem suelto alto: si no, casi todo el mundo acabaría con
 // actividades pendientes, y tenerlas bloquea el segundo intento.
 export const getRecommendationsForMode = (
