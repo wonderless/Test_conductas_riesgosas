@@ -187,6 +187,20 @@ el documento.
 La prueba extremo a extremo del participante recorre el plan del ítem 1: día
 1, espera, recarga y día 2, hasta la retroalimentación.
 
+### Panel "Tu programa de actividades"
+
+Mientras quede alguna actividad pendiente, la pantalla de resultados muestra
+arriba un panel fijo que acompaña al bajar: cuántas actividades lleva hechas
+de cuántas, una barra de avance por días y un botón **Continuar con mis
+actividades** que lleva a la siguiente que se puede hacer ya, aunque esté en
+otro dominio. Si todas las pendientes están en la espera de 12 horas, en lugar
+del botón dice a qué hora volver. Con **Ver todas mis actividades** se
+despliega la lista completa con el estado de cada una.
+
+Existe porque sin él la pantalla felicita al cerrar un día o un ítem pero no
+dice cuánto falta, y es fácil creer que se terminó. Desaparece cuando no hay
+plan o cuando está todo completo. Lo vigila `PanelDelPlan.test.tsx`.
+
 ### Sonidos, celebraciones y medalla
 
 | Momento | Sonido |
