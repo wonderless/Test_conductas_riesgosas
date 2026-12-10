@@ -187,15 +187,17 @@ el documento.
 La prueba extremo a extremo del participante recorre el plan del ítem 1: día
 1, espera, recarga y día 2, hasta la retroalimentación.
 
-### Panel "Tu programa de actividades"
+### Panel "Tu programa de ítems"
 
-Mientras quede alguna actividad pendiente, la pantalla de resultados muestra
-arriba un panel fijo que acompaña al bajar: cuántas actividades lleva hechas
-de cuántas, una barra de avance por días y un botón **Continuar con mis
-actividades** que lleva a la siguiente que se puede hacer ya, aunque esté en
-otro dominio. Si todas las pendientes están en la espera de 12 horas, en lugar
-del botón dice a qué hora volver. Con **Ver todas mis actividades** se
-despliega la lista completa con el estado de cada una.
+Mientras quede algún ítem pendiente, la pantalla de resultados muestra arriba
+un panel fijo que acompaña al bajar. Aquí "ítem" es el plan completo de un
+ítem —día 1 y día 2—, y cuenta como hecho al terminar el último ejercicio del
+día 2. El panel dice cuántos ítems lleva completados de cuántos, muestra una
+barra de avance por días —que sí avanza al cerrar el día 1— y un botón
+**Continuar con mis ítems** que lleva al siguiente que se puede hacer ya,
+aunque esté en otro dominio. Si todos los pendientes están en la espera de 12
+horas, en lugar del botón dice a qué hora volver. Con **Ver todos mis ítems**
+se despliega la lista completa con el estado de cada uno.
 
 Existe porque sin él la pantalla felicita al cerrar un día o un ítem pero no
 dice cuánto falta, y es fácil creer que se terminó. Desaparece cuando no hay

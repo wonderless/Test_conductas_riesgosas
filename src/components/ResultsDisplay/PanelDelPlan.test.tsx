@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 //
-// Panel fijo "Tu programa de actividades" de la pantalla de resultados: el
-// conteo de lo hecho y lo pendiente, el botón que lleva a la siguiente
-// actividad disponible y la lista desplegable.
+// Panel fijo "Tu programa de ítems" de la pantalla de resultados: el conteo
+// de lo hecho y lo pendiente, el botón que lleva al siguiente ítem disponible
+// y la lista desplegable.
 import {
   cleanup,
   fireEvent,
@@ -127,7 +127,7 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
-describe("Panel 'Tu programa de actividades'", () => {
+describe("Panel 'Tu programa de ítems'", () => {
   it("el plan tiene las cuatro actividades del dominio en riesgo", () => {
     expect(RECS).toHaveLength(4);
   });
@@ -136,11 +136,11 @@ describe("Panel 'Tu programa de actividades'", () => {
     simulado.userData = participante([hecha(), enEspera(), nueva(), nueva()]);
     await montar();
 
-    expect(screen.getByText("Tu programa de actividades")).toBeTruthy();
-    expect(screen.getByText("1 de 4 actividades")).toBeTruthy();
-    expect(screen.getByText("Te faltan 3.")).toBeTruthy();
+    expect(screen.getByText("Tu programa de ítems")).toBeTruthy();
+    expect(screen.getByText("1 de 4 ítems")).toBeTruthy();
+    expect(screen.getByText("Te faltan 3 ítems.")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: /Ver todas mis actividades/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Ver todos mis ítems/ }));
     expect(screen.getByText("✓ Completada")).toBeTruthy();
     expect(screen.getByText(/⏳ Día 2 se abre a las/)).toBeTruthy();
     expect(screen.getAllByText("▶ Por empezar · Día 1 de 2")).toHaveLength(2);
@@ -156,7 +156,7 @@ describe("Panel 'Tu programa de actividades'", () => {
     ).toBeTruthy();
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Continuar con mis actividades/ })
+      screen.getByRole("button", { name: /Continuar con mis ítems/ })
     );
 
     expect(screen.getByText(DOMINIO_VISIBLE)).toBeTruthy();
@@ -171,7 +171,7 @@ describe("Panel 'Tu programa de actividades'", () => {
     await montar();
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Continuar con mis actividades/ })
+      screen.getByRole("button", { name: /Continuar con mis ítems/ })
     );
     expect(screen.getByText(DOMINIO_VISIBLE)).toBeTruthy();
     expect(screen.getByRole("heading", { name: RECS[0].title })).toBeTruthy();
@@ -182,7 +182,7 @@ describe("Panel 'Tu programa de actividades'", () => {
     simulado.userData = participante([nueva(), nueva(), nueva(), nueva()]);
     await montar();
 
-    fireEvent.click(screen.getByRole("button", { name: /Ver todas mis actividades/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Ver todos mis ítems/ }));
     const lista = screen.getByRole("button", { name: /Ocultar la lista/ })
       .nextElementSibling as HTMLElement;
     const filas = within(lista).getAllByRole("listitem");
@@ -193,29 +193,29 @@ describe("Panel 'Tu programa de actividades'", () => {
     expect(indicesGuardados()).toEqual([indiceDelItem(3)]);
     expect(screen.getByText(DOMINIO_VISIBLE)).toBeTruthy();
     expect(screen.getByRole("heading", { name: RECS[3].title })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Ver todas mis actividades/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Ver todos mis ítems/ })).toBeTruthy();
   });
 
   it("con todo lo que queda en espera, dice a qué hora volver en vez del botón", async () => {
     simulado.userData = participante([hecha(), enEspera(), enEspera(), hecha()]);
     await montar();
 
-    expect(screen.getByText(/Tu próxima actividad se abre a las/)).toBeTruthy();
+    expect(screen.getByText(/Tu próximo ítem se abre a las/)).toBeTruthy();
     expect(
-      screen.queryByRole("button", { name: /Continuar con mis actividades/ })
+      screen.queryByRole("button", { name: /Continuar con mis ítems/ })
     ).toBeNull();
   });
 
   it("no aparece si ningún dominio salió en riesgo", async () => {
     simulado.userData = participante([], { answers: SIN_RIESGO });
     await montar();
-    expect(screen.queryByText("Tu programa de actividades")).toBeNull();
+    expect(screen.queryByText("Tu programa de ítems")).toBeNull();
   });
 
   it("no aparece con todas las actividades completadas", async () => {
     simulado.userData = participante([hecha(), hecha(), hecha(), hecha()]);
     await montar();
-    expect(screen.queryByText("Tu programa de actividades")).toBeNull();
+    expect(screen.queryByText("Tu programa de ítems")).toBeNull();
     expect(screen.getByRole("button", { name: "Realizar Test Otra Vez" })).toBeTruthy();
   });
 });

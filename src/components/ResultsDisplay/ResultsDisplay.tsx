@@ -568,19 +568,19 @@ const PanelDelPlan = memo<{
   return (
     <div className="bg-white rounded-lg shadow-lg border-4 border-azul p-3 sm:p-4">
       <h2 className="font-bold text-gray-900 text-sm sm:text-base mb-1">
-        Tu programa de actividades
+        Tu programa de ítems
       </h2>
       <p className="text-gray-800 text-sm sm:text-base mb-2">
         Has completado{" "}
         <strong>
-          {hechas} de {total} {total === 1 ? "actividad" : "actividades"}
+          {hechas} de {total} {total === 1 ? "ítem" : "ítems"}
         </strong>
         .{" "}
         {total - hechas > 0 && (
           <span className="text-red-700 font-medium">
             {total - hechas === 1
-              ? "Te falta 1."
-              : `Te faltan ${total - hechas}.`}
+              ? "Te falta 1 ítem."
+              : `Te faltan ${total - hechas} ítems.`}
           </span>
         )}
       </p>
@@ -606,12 +606,12 @@ const PanelDelPlan = memo<{
           onClick={onContinuar}
           className="w-full px-4 py-3 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition-colors text-base font-semibold shadow"
         >
-          ▶ Continuar con mis actividades
+          ▶ Continuar con mis ítems
         </button>
       ) : (
         proximoDesbloqueo && (
           <p className="rounded-md bg-ambar-claro border border-ambar px-3 py-2 text-gray-900 text-sm sm:text-base">
-            ⏳ Tu próxima actividad se abre a las{" "}
+            ⏳ Tu próximo ítem se abre a las{" "}
             <strong>{formatearDesbloqueo(proximoDesbloqueo)}</strong>. Vuelve a
             esa hora: tu avance queda guardado aunque cierres la página.
           </p>
@@ -624,7 +624,7 @@ const PanelDelPlan = memo<{
         aria-expanded={listaAbierta}
         className="mt-2 w-full text-center text-azul text-sm font-medium py-1 hover:underline"
       >
-        {listaAbierta ? "Ocultar la lista ▴" : "Ver todas mis actividades ▾"}
+        {listaAbierta ? "Ocultar la lista ▴" : "Ver todos mis ítems ▾"}
       </button>
 
       {listaAbierta && (
@@ -1635,8 +1635,8 @@ export const ResultsDisplay = ({ userId }: Props) => {
     [recommendationStatus, handleQuestionChange, llevarVistaALaTarjeta]
   );
 
-  // "Continuar con mis actividades": la que se ve, si se puede hacer ya; si
-  // no, la siguiente disponible.
+  // "Continuar con mis ítems": el que se ve, si se puede hacer ya; si
+  // no, el siguiente disponible.
   const continuarConElPlan = useCallback(() => {
     if (entradaVisible?.estado === "disponible") irAActividad(entradaVisible);
     else if (siguienteDisponible) irAActividad(siguienteDisponible);
