@@ -45,7 +45,7 @@ const PsychologicalProfile: React.FC<Props> = ({
 
   return (
     <div className="mb-6 sm:mb-8 bg-white p-4 sm:p-6 rounded-lg shadow-lg w-full">
-      <h2 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 text-ambar">
+      <h2 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-ambar">
         Perfil de conductas riesgosas
       </h2>
 
@@ -53,14 +53,14 @@ const PsychologicalProfile: React.FC<Props> = ({
           es la media de los dominios. */}
       <div className="mb-4 p-3 sm:p-4 bg-white rounded-md border border-gray-300">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-semibold text-sm sm:text-base">
+          <span className="font-semibold text-xs sm:text-sm">
             Total de conductas riesgosas
           </span>
-          <span className="text-sm sm:text-base">
+          <span className="text-xs sm:text-sm">
             {total.score} / {total.max}
           </span>
           <span
-            className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${getLevelClass(
+            className={`px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium ${getLevelClass(
               total.level
             )}`}
           >
@@ -68,7 +68,7 @@ const PsychologicalProfile: React.FC<Props> = ({
           </span>
         </div>
         {interpretacionTotal && (
-          <p className="mt-2 text-sm sm:text-base font-medium text-gray-800">
+          <p className="mt-2 text-xs sm:text-sm font-medium text-gray-800">
             {interpretacionTotal.label
               ? `${interpretacionTotal.label}: `
               : ""}
@@ -78,7 +78,7 @@ const PsychologicalProfile: React.FC<Props> = ({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse border-2 border-black text-xs sm:text-sm">
+        <table className="w-full border-collapse border-2 border-black text-[11px] sm:text-xs">
           <thead>
             <tr className="bg-azul text-white">
               <th className="py-2 sm:py-3 px-2 sm:px-4 text-left border-2 border-black">
@@ -110,7 +110,7 @@ const PsychologicalProfile: React.FC<Props> = ({
                   </td>
                   <td className="py-2 sm:py-3 px-2 sm:px-4 text-center border-2 border-black">
                     <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${getLevelClass(
+                      className={`px-2 py-1 rounded-full text-[11px] font-medium ${getLevelClass(
                         result.level
                       )}`}
                     >
@@ -131,7 +131,7 @@ const PsychologicalProfile: React.FC<Props> = ({
 
       {/* Comparativa en porcentaje del máximo de cada dominio. */}
       <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-white rounded-lg border border-gray-200">
-        <p className="font-medium text-azul-oscuro text-sm sm:text-base mb-3">
+        <p className="font-medium text-azul-oscuro text-xs sm:text-sm mb-3">
           Comparativa entre dominios
         </p>
 
@@ -141,7 +141,7 @@ const PsychologicalProfile: React.FC<Props> = ({
             const pct = porcentaje(result.score, result.max);
             return (
               <div key={mode}>
-                <div className="flex justify-between gap-2 text-xs sm:text-sm mb-1">
+                <div className="flex justify-between gap-2 text-[11px] sm:text-xs mb-1">
                   <span>{MODE_LABELS[mode]}</span>
                   <span className="whitespace-nowrap">
                     {result.score} / {result.max} ({pct}%)
@@ -165,7 +165,7 @@ const PsychologicalProfile: React.FC<Props> = ({
           })}
         </div>
 
-        <p className="mt-3 text-xs sm:text-sm text-gray-700">
+        <p className="mt-3 text-[11px] sm:text-xs text-gray-700">
           Las barras van en porcentaje del máximo de cada dominio, porque no
           todos tienen el mismo número de ítems: suman hasta {maximosDistintos}{" "}
           puntos. Una barra más larga indica más conductas de riesgo.

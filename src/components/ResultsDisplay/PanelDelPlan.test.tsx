@@ -127,7 +127,9 @@ beforeEach(() => {
 
 afterEach(cleanup);
 
-describe("Panel 'Tu programa de ítems'", () => {
+// El panel está oculto por ahora (ver PANEL OCULTO en ResultsDisplay.tsx).
+// Al volver a mostrarlo, cambie `describe.skip` por `describe`.
+describe.skip("Panel 'Tu programa de ítems'", () => {
   it("el plan tiene las cuatro actividades del dominio en riesgo", () => {
     expect(RECS).toHaveLength(4);
   });
@@ -217,5 +219,19 @@ describe("Panel 'Tu programa de ítems'", () => {
     await montar();
     expect(screen.queryByText("Tu programa de ítems")).toBeNull();
     expect(screen.getByRole("button", { name: "Realizar Test Otra Vez" })).toBeTruthy();
+  });
+});
+
+describe("Orientaciones", () => {
+  it("la tarjeta de un dominio con todo completado pasa de rojo a verde", async () => {
+    simulado.userData = participante([hecha(), hecha(), hecha(), hecha()]);
+    await montar();
+
+    // En Orientaciones, la tarjeta del dominio terminado pasa de rojo a verde.
+    const aviso = screen.getByText(/Completaste todas las actividades de este dominio/);
+    const tarjeta = aviso.closest("li") as HTMLElement;
+    expect(tarjeta.className).toContain("bg-green-100");
+    expect(tarjeta.className).not.toContain("bg-red-50");
+    expect(within(tarjeta).getByText(MODE_LABELS[MODO])).toBeTruthy();
   });
 });

@@ -28,8 +28,7 @@ dominio (`src/constants/interpretations.ts`).
 
 El documento no trae, y por tanto siguen sin texto:
 
-- La interpretación de los tres niveles del dominio de **autoagresión** y la del
-  **total**.
+- La interpretación del **total**.
 - Las **frases motivacionales** de la espera entre días
   (`frasesMotivacionales.ts`, vacío): mientras falten, la espera no muestra
   frase.
@@ -188,6 +187,11 @@ La prueba extremo a extremo del participante recorre el plan del ítem 1: día
 1, espera, recarga y día 2, hasta la retroalimentación.
 
 ### Panel "Tu programa de ítems"
+
+> **Oculto por ahora.** El código está comentado, no borrado, en cuatro
+> bloques marcados con `PANEL OCULTO` en `ResultsDisplay.tsx`, y sus pruebas
+> están en `describe.skip` en `PanelDelPlan.test.tsx`. Para volver a
+> mostrarlo, basta con quitar esos comentarios y el `.skip`.
 
 Mientras quede algún ítem pendiente, la pantalla de resultados muestra arriba
 un panel fijo que acompaña al bajar. Aquí "ítem" es el plan completo de un

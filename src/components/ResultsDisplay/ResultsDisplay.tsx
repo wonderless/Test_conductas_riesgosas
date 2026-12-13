@@ -215,14 +215,15 @@ const NavegacionPreguntas = memo<NavegacionProps>(
     );
 
     const estilo = (activo: boolean, color: string) =>
-      `w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
+      `flex-1 sm:flex-none px-3 sm:px-6 py-2 rounded-lg font-medium transition-colors text-xs sm:text-sm ${
         activo
           ? color
           : "bg-gray-400 text-gray-200 cursor-not-allowed"
       }`;
 
     return (
-      <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-4">
+      // Siempre uno al lado del otro; en el celular se reparten el ancho.
+      <div className="flex flex-row justify-center gap-2 sm:gap-4">
         <OptimizedButton
           onClick={() =>
             prevIndex !== null && onQuestionChange(modeKey, prevIndex)
@@ -258,12 +259,12 @@ NavegacionPreguntas.displayName = "NavegacionPreguntas";
 // un párrafo, enumeran en viñetas y cierran con otro párrafo; renderizarlo todo
 // como texto corrido perdía las viñetas y dejaba la pantalla plana.
 const CuerpoDeActividad = memo<{ cuerpo: ActivityBlock[] }>(({ cuerpo }) => (
-  <div className="mb-3 sm:mb-4 space-y-2">
+  <div className="mb-2 sm:mb-3 space-y-1.5">
     {cuerpo.map((bloque, i) =>
       bloque.tipo === "lista" ? (
         <ul
           key={i}
-          className="list-disc pl-5 space-y-1 text-gray-700 text-sm sm:text-base"
+          className="list-disc pl-5 space-y-1 text-gray-700 text-xs sm:text-sm"
         >
           {bloque.puntos.map((punto, j) => (
             // whitespace-pre-line también aquí: un punto de la lista puede
@@ -279,7 +280,7 @@ const CuerpoDeActividad = memo<{ cuerpo: ActivityBlock[] }>(({ cuerpo }) => (
         // líneas a propósito, por ejemplo en los pasos de una secuencia.
         <p
           key={i}
-          className="text-gray-700 text-sm sm:text-base whitespace-pre-line"
+          className="text-gray-700 text-xs sm:text-sm whitespace-pre-line"
         >
           {bloque.texto}
         </p>
@@ -301,7 +302,7 @@ const ImagenDelEjercicio = memo<{ imagen: ImagenDeActividad }>(({ imagen }) => (
     width={imagen.width}
     height={imagen.height}
     sizes="(max-width: 860px) 100vw, 800px"
-    className="w-full max-w-[800px] h-auto mx-auto mb-4 rounded-lg shadow-sm"
+    className="w-full max-w-[800px] h-auto mx-auto mb-3 rounded-lg shadow-sm"
   />
 ));
 ImagenDelEjercicio.displayName = "ImagenDelEjercicio";
@@ -356,12 +357,12 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
   if (hasCountdown) {
     const frase = fraseMotivacional(modeKey as Mode, recommendation.id);
     return (
-      <div className="bg-ambar-claro p-4 sm:p-6 rounded-lg border border-ambar">
+      <div className="bg-ambar-claro p-3 sm:p-4 rounded-lg border border-ambar">
         <div className="text-center">
-          <h3 className="text-lg sm:text-xl font-bold text-green-700 mb-3 sm:mb-4">
+          <h3 className="text-sm sm:text-base font-bold text-green-700 mb-1.5">
             ¡Felicidades!
           </h3>
-          <p className="text-base sm:text-lg mb-3 sm:mb-4">
+          <p className="text-xs sm:text-sm mb-2">
             Has completado todas las actividades del Día{" "}
             {diaVisible}.
           </p>
@@ -369,15 +370,15 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
               toda la espera hasta el día siguiente. Sin frases cargadas no se
               muestra el recuadro. */}
           {frase && (
-            <p className="mx-auto max-w-xl mb-4 sm:mb-6 rounded-lg bg-white/80 border border-ambar/40 px-4 py-3 text-base sm:text-lg italic text-gray-800">
+            <p className="mx-auto max-w-xl mb-2 sm:mb-3 rounded-lg bg-white/80 border border-ambar/40 px-3 py-2 text-xs sm:text-sm italic text-gray-800">
               {frase}
             </p>
           )}
-          <p className="text-base sm:text-lg mb-4 sm:mb-6">
+          <p className="text-xs sm:text-sm mb-1">
             Las actividades del Día {diaVisible + 1} estarán
             disponibles en:
           </p>
-          <div className="text-2xl sm:text-3xl font-bold text-azul mb-4 sm:mb-6">
+          <div className="text-lg sm:text-xl font-bold text-azul mb-3">
             <CountdownDisplay
               countdownStartTime={currentProgress.countdownStartTime!}
               onComplete={() => onCountdownComplete(modeKey, recommendation.id)}
@@ -397,15 +398,15 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
   }
 
   return (
-    <div className="bg-white p-4 sm:p-6 rounded-lg border border-gray-200">
-      <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">
+    <div className="bg-white p-3 sm:p-4 rounded-lg border border-gray-200">
+      <h3 className="text-sm sm:text-base font-bold mb-2">
         Día {diaVisible} de {totalDias}
       </h3>
 
       {currentActivity && (
-        <div className="mb-4 sm:mb-6">
+        <div className="mb-3">
           {currentActivity.title && (
-            <h4 className="text-base sm:text-lg font-semibold mb-2">
+            <h4 className="text-xs sm:text-sm font-semibold mb-1">
               {currentActivity.title}
             </h4>
           )}
@@ -417,7 +418,7 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
           <OptimizedButton
             onClick={() => onCompleteActivity(modeKey, recommendation.id)}
             disabled={completarBloqueado}
-            className="w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition-colors font-medium text-sm sm:text-base disabled:opacity-60 disabled:hover:bg-azul"
+            className="w-full sm:w-auto px-4 sm:px-6 py-2 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition-colors font-medium text-xs sm:text-sm disabled:opacity-60 disabled:hover:bg-azul"
           >
             {isLastActivityOfDay
               ? "Culminar Día"
@@ -427,8 +428,8 @@ const DayActivitiesRenderer = memo<DayActivitiesProps>((props) => {
       )}
 
       {/* Progreso del día */}
-      <div className="mb-3 sm:mb-4">
-        <div className="flex justify-between text-xs sm:text-sm text-gray-600 mb-2">
+      <div>
+        <div className="flex justify-between text-[11px] sm:text-xs text-gray-600 mb-1">
           <span>Progreso del día:</span>
           <span>
             {indiceActividad + 1} de{" "}
@@ -477,11 +478,11 @@ const RecommendationDisplay = memo<RecommendationDisplayProps>((props) => {
 
   if (currentProgress.isCompleted) {
     return (
-      <div className="bg-green-50 p-4 sm:p-6 rounded-lg border border-green-200">
-        <h3 className="text-lg sm:text-xl font-bold text-green-700 mb-2">
+      <div className="bg-green-50 p-3 sm:p-4 rounded-lg border border-green-200">
+        <h3 className="text-sm sm:text-base font-bold text-green-700 mb-1">
           {recommendation.title}
         </h3>
-        <p className="text-green-600 mb-3 sm:mb-4 text-sm sm:text-base">
+        <p className="text-green-600 mb-2 text-xs sm:text-sm">
           ¡Has completado todas las actividades de esta recomendación!
         </p>
 
@@ -497,11 +498,11 @@ const RecommendationDisplay = memo<RecommendationDisplayProps>((props) => {
   }
 
   return (
-    <div className="bg-white p-4 sm:p-6 rounded-lg border border-gray-200 mb-4 sm:mb-6">
-      <p className="text-xs sm:text-sm text-gray-500 mb-1">
+    <div className="bg-white p-3 sm:p-4 rounded-lg border border-gray-200 mb-3">
+      <p className="text-[11px] sm:text-xs text-gray-500">
         Ítem {recommendation.relatedQuestion}
       </p>
-      <h3 className="text-lg sm:text-xl font-bold mb-3">
+      <h3 className="text-sm sm:text-base font-bold mb-2">
         {recommendation.title}
       </h3>
 
@@ -513,162 +514,166 @@ const RecommendationDisplay = memo<RecommendationDisplayProps>((props) => {
 });
 RecommendationDisplay.displayName = "RecommendationDisplay";
 
-// Una actividad del plan, vista desde fuera de su dominio, para el panel de
-// progreso.
-type EstadoEnElPlan = "hecha" | "disponible" | "en-espera";
+// ── PANEL OCULTO (1/4) ── PANEL "TU PROGRAMA DE ÍTEMS" OCULTO POR AHORA. Para volver a mostrarlo,
+// quite el comentario de los cuatro bloques marcados con PANEL OCULTO en este
+// archivo y el `describe.skip` de PanelDelPlan.test.tsx.
+// // Una actividad del plan, vista desde fuera de su dominio, para el panel de
+// // progreso.
+// type EstadoEnElPlan = "hecha" | "disponible" | "en-espera";
 
-interface EntradaDelPlan {
-  clave: string;
-  mode: Mode;
-  // Posición del ítem en modeQuestions[mode], que es lo que guarda
-  // `currentQuestionIndex`.
-  indice: number;
-  recomendacion: RecommendationItem;
-  estado: EstadoEnElPlan;
-  // Solo en espera: cuándo se abre el día siguiente.
-  desbloqueo: Date | null;
-  diasHechos: number;
-  totalDias: number;
-}
+// interface EntradaDelPlan {
+//   clave: string;
+//   mode: Mode;
+//   // Posición del ítem en modeQuestions[mode], que es lo que guarda
+//   // `currentQuestionIndex`.
+//   indice: number;
+//   recomendacion: RecommendationItem;
+//   estado: EstadoEnElPlan;
+//   // Solo en espera: cuándo se abre el día siguiente.
+//   desbloqueo: Date | null;
+//   diasHechos: number;
+//   totalDias: number;
+// }
 
-const textoDelEstado = (entrada: EntradaDelPlan): string => {
-  const { estado, diasHechos, totalDias, desbloqueo } = entrada;
-  if (estado === "hecha") return "✓ Completada";
-  if (estado === "en-espera" && desbloqueo) {
-    return `⏳ Día ${diasHechos + 1} se abre a las ${formatearDesbloqueo(desbloqueo)}`;
-  }
-  return diasHechos === 0
-    ? `▶ Por empezar · Día 1 de ${totalDias}`
-    : `▶ Día ${diasHechos + 1} de ${totalDias} disponible`;
-};
+// const textoDelEstado = (entrada: EntradaDelPlan): string => {
+//   const { estado, diasHechos, totalDias, desbloqueo } = entrada;
+//   if (estado === "hecha") return "✓ Completada";
+//   if (estado === "en-espera" && desbloqueo) {
+//     return `⏳ Día ${diasHechos + 1} se abre a las ${formatearDesbloqueo(desbloqueo)}`;
+//   }
+//   return diasHechos === 0
+//     ? `▶ Por empezar · Día 1 de ${totalDias}`
+//     : `▶ Día ${diasHechos + 1} de ${totalDias} disponible`;
+// };
 
-// Panel fijo arriba con el avance de TODO el programa. Sin él la pantalla
-// felicita al cerrar un día o un ítem pero en ningún sitio dice cuánto queda,
-// y para encontrar lo pendiente hay que entender la navegación por dominios e
-// ítems: es fácil creer que se terminó cuando aún faltan actividades. Aquí se
-// ve el total y un solo botón lleva a lo siguiente.
-const PanelDelPlan = memo<{
-  entradas: EntradaDelPlan[];
-  claveVisible: string | null;
-  listaAbierta: boolean;
-  onAlternarLista: () => void;
-  onIr: (entrada: EntradaDelPlan) => void;
-  onContinuar: () => void;
-}>(({ entradas, claveVisible, listaAbierta, onAlternarLista, onIr, onContinuar }) => {
-  const total = entradas.length;
-  const hechas = entradas.filter((e) => e.estado === "hecha").length;
-  const diasTotales = entradas.reduce((suma, e) => suma + e.totalDias, 0);
-  const diasHechos = entradas.reduce((suma, e) => suma + e.diasHechos, 0);
-  const hayDisponible = entradas.some((e) => e.estado === "disponible");
-  const proximoDesbloqueo = entradas
-    .map((e) => e.desbloqueo)
-    .filter((d): d is Date => d !== null)
-    .sort((a, b) => a.getTime() - b.getTime())[0];
+// // Panel fijo arriba con el avance de TODO el programa. Sin él la pantalla
+// // felicita al cerrar un día o un ítem pero en ningún sitio dice cuánto queda,
+// // y para encontrar lo pendiente hay que entender la navegación por dominios e
+// // ítems: es fácil creer que se terminó cuando aún faltan actividades. Aquí se
+// // ve el total y un solo botón lleva a lo siguiente.
+// const PanelDelPlan = memo<{
+//   entradas: EntradaDelPlan[];
+//   claveVisible: string | null;
+//   listaAbierta: boolean;
+//   onAlternarLista: () => void;
+//   onIr: (entrada: EntradaDelPlan) => void;
+//   onContinuar: () => void;
+// }>(({ entradas, claveVisible, listaAbierta, onAlternarLista, onIr, onContinuar }) => {
+//   const total = entradas.length;
+//   const hechas = entradas.filter((e) => e.estado === "hecha").length;
+//   const diasTotales = entradas.reduce((suma, e) => suma + e.totalDias, 0);
+//   const diasHechos = entradas.reduce((suma, e) => suma + e.diasHechos, 0);
+//   const hayDisponible = entradas.some((e) => e.estado === "disponible");
+//   const proximoDesbloqueo = entradas
+//     .map((e) => e.desbloqueo)
+//     .filter((d): d is Date => d !== null)
+//     .sort((a, b) => a.getTime() - b.getTime())[0];
 
-  return (
-    <div className="bg-white rounded-lg shadow-lg border-4 border-azul p-3 sm:p-4">
-      <h2 className="font-bold text-gray-900 text-sm sm:text-base mb-1">
-        Tu programa de ítems
-      </h2>
-      <p className="text-gray-800 text-sm sm:text-base mb-2">
-        Has completado{" "}
-        <strong>
-          {hechas} de {total} {total === 1 ? "ítem" : "ítems"}
-        </strong>
-        .{" "}
-        {total - hechas > 0 && (
-          <span className="text-red-700 font-medium">
-            {total - hechas === 1
-              ? "Te falta 1 ítem."
-              : `Te faltan ${total - hechas} ítems.`}
-          </span>
-        )}
-      </p>
-      <div
-        className="w-full bg-gray-200 rounded-full h-2.5 mb-3"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={diasTotales}
-        aria-valuenow={diasHechos}
-        aria-label="Días de actividad completados"
-      >
-        <div
-          className="bg-green-500 h-2.5 rounded-full transition-all duration-300"
-          style={{
-            width: `${diasTotales ? (diasHechos / diasTotales) * 100 : 0}%`,
-          }}
-        />
-      </div>
+//   return (
+//     <div className="bg-white rounded-lg shadow-lg border-4 border-azul p-3 sm:p-4">
+//       <h2 className="font-bold text-gray-900 text-xs sm:text-sm mb-1">
+//         Tu programa de ítems
+//       </h2>
+//       <p className="text-gray-800 text-xs sm:text-sm mb-2">
+//         Has completado{" "}
+//         <strong>
+//           {hechas} de {total} {total === 1 ? "ítem" : "ítems"}
+//         </strong>
+//         .{" "}
+//         {total - hechas > 0 && (
+//           <span className="text-red-700 font-medium">
+//             {total - hechas === 1
+//               ? "Te falta 1 ítem."
+//               : `Te faltan ${total - hechas} ítems.`}
+//           </span>
+//         )}
+//       </p>
+//       <div
+//         className="w-full bg-gray-200 rounded-full h-2.5 mb-3"
+//         role="progressbar"
+//         aria-valuemin={0}
+//         aria-valuemax={diasTotales}
+//         aria-valuenow={diasHechos}
+//         aria-label="Días de actividad completados"
+//       >
+//         <div
+//           className="bg-green-500 h-2.5 rounded-full transition-all duration-300"
+//           style={{
+//             width: `${diasTotales ? (diasHechos / diasTotales) * 100 : 0}%`,
+//           }}
+//         />
+//       </div>
 
-      {hayDisponible ? (
-        <button
-          type="button"
-          onClick={onContinuar}
-          className="w-full px-4 py-3 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition-colors text-base font-semibold shadow"
-        >
-          ▶ Continuar con mis ítems
-        </button>
-      ) : (
-        proximoDesbloqueo && (
-          <p className="rounded-md bg-ambar-claro border border-ambar px-3 py-2 text-gray-900 text-sm sm:text-base">
-            ⏳ Tu próximo ítem se abre a las{" "}
-            <strong>{formatearDesbloqueo(proximoDesbloqueo)}</strong>. Vuelve a
-            esa hora: tu avance queda guardado aunque cierres la página.
-          </p>
-        )
-      )}
+//       {hayDisponible ? (
+//         <button
+//           type="button"
+//           onClick={onContinuar}
+//           className="w-full px-4 py-3 bg-azul text-white rounded-lg hover:bg-azul-oscuro transition-colors text-sm font-semibold shadow"
+//         >
+//           ▶ Continuar con mis ítems
+//         </button>
+//       ) : (
+//         proximoDesbloqueo && (
+//           <p className="rounded-md bg-ambar-claro border border-ambar px-3 py-2 text-gray-900 text-xs sm:text-sm">
+//             ⏳ Tu próximo ítem se abre a las{" "}
+//             <strong>{formatearDesbloqueo(proximoDesbloqueo)}</strong>. Vuelve a
+//             esa hora: tu avance queda guardado aunque cierres la página.
+//           </p>
+//         )
+//       )}
 
-      <button
-        type="button"
-        onClick={onAlternarLista}
-        aria-expanded={listaAbierta}
-        className="mt-2 w-full text-center text-azul text-sm font-medium py-1 hover:underline"
-      >
-        {listaAbierta ? "Ocultar la lista ▴" : "Ver todos mis ítems ▾"}
-      </button>
+//       <button
+//         type="button"
+//         onClick={onAlternarLista}
+//         aria-expanded={listaAbierta}
+//         className="mt-2 w-full text-center text-azul text-xs font-medium py-1 hover:underline"
+//       >
+//         {listaAbierta ? "Ocultar la lista ▴" : "Ver todos mis ítems ▾"}
+//       </button>
 
-      {listaAbierta && (
-        // Cada actividad en su propia caja con borde, para que se distinga
-        // dónde acaba una y empieza la otra.
-        <ul className="mt-2 max-h-[40vh] overflow-y-auto space-y-2 pr-1">
-          {entradas.map((entrada) => (
-            <li key={entrada.clave}>
-              <button
-                type="button"
-                onClick={() => onIr(entrada)}
-                className={`w-full text-left px-3 py-2 rounded-md border-2 hover:bg-azul-claro ${
-                  entrada.clave === claveVisible
-                    ? "border-azul bg-azul-claro"
-                    : "border-gray-300"
-                }`}
-              >
-                <span className="block text-xs text-gray-500">
-                  {MODE_LABELS[entrada.mode]} · Ítem{" "}
-                  {entrada.recomendacion.relatedQuestion}
-                </span>
-                <span className="block text-sm text-gray-900 line-clamp-2">
-                  {entrada.recomendacion.title}
-                </span>
-                <span
-                  className={`block text-xs font-medium ${
-                    entrada.estado === "hecha"
-                      ? "text-green-700"
-                      : entrada.estado === "en-espera"
-                        ? "text-ambar-oscuro"
-                        : "text-azul"
-                  }`}
-                >
-                  {textoDelEstado(entrada)}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-});
-PanelDelPlan.displayName = "PanelDelPlan";
+//       {listaAbierta && (
+//         // Cada actividad en su propia caja con borde, para que se distinga
+//         // dónde acaba una y empieza la otra.
+//         <ul className="mt-2 max-h-[40vh] overflow-y-auto space-y-2 pr-1">
+//           {entradas.map((entrada) => (
+//             <li key={entrada.clave}>
+//               <button
+//                 type="button"
+//                 onClick={() => onIr(entrada)}
+//                 className={`w-full text-left px-3 py-2 rounded-md border-2 hover:bg-azul-claro ${
+//                   entrada.clave === claveVisible
+//                     ? "border-azul bg-azul-claro"
+//                     : "border-gray-300"
+//                 }`}
+//               >
+//                 <span className="block text-[11px] text-gray-500">
+//                   {MODE_LABELS[entrada.mode]} · Ítem{" "}
+//                   {entrada.recomendacion.relatedQuestion}
+//                 </span>
+//                 <span className="block text-xs text-gray-900 line-clamp-2">
+//                   {entrada.recomendacion.title}
+//                 </span>
+//                 <span
+//                   className={`block text-[11px] font-medium ${
+//                     entrada.estado === "hecha"
+//                       ? "text-green-700"
+//                       : entrada.estado === "en-espera"
+//                         ? "text-ambar-oscuro"
+//                         : "text-azul"
+//                   }`}
+//                 >
+//                   {textoDelEstado(entrada)}
+//                 </span>
+//               </button>
+//             </li>
+//           ))}
+//         </ul>
+//       )}
+//     </div>
+//   );
+// });
+// PanelDelPlan.displayName = "PanelDelPlan";
+// ── FIN PANEL OCULTO (1/4) ──
 
 export const ResultsDisplay = ({ userId }: Props) => {
   const router = useRouter();
@@ -721,7 +726,8 @@ export const ResultsDisplay = ({ userId }: Props) => {
   // Panel fijo del programa: hace falta su alto para no tapar la tarjeta al
   // llevar la vista hasta ella.
   const panelDelPlanRef = useRef<HTMLDivElement>(null);
-  const [listaAbierta, setListaAbierta] = useState(false);
+  // ── PANEL OCULTO (2/4) ──
+  // const [listaAbierta, setListaAbierta] = useState(false);
 
   // Temporizadores activos
   const activeTimers = useRef<Map<string, NodeJS.Timeout>>(new Map());
@@ -1524,125 +1530,127 @@ export const ResultsDisplay = ({ userId }: Props) => {
     [navegacionPendientes, handleQuestionChange, llevarVistaALaTarjeta]
   );
 
-  // Todas las actividades del plan, de todos los dominios, en el orden en que
-  // se recorren: dominio a dominio y, dentro de cada uno, por número de ítem.
-  // Es lo que alimenta el panel de progreso. Las esperas vencidas cuentan como
-  // disponibles, igual que en `navegacionPendientes`; la limpieza de cada 30
-  // segundos las abre.
-  const planDeActividades = useMemo(() => {
-    const entradas: EntradaDelPlan[] = [];
-    if (!results || !userTestAnswers) return entradas;
-    const ahora = Date.now();
+  // ── PANEL OCULTO (3/4) ──
+  // // Todas las actividades del plan, de todos los dominios, en el orden en que
+  // // se recorren: dominio a dominio y, dentro de cada uno, por número de ítem.
+  // // Es lo que alimenta el panel de progreso. Las esperas vencidas cuentan como
+  // // disponibles, igual que en `navegacionPendientes`; la limpieza de cada 30
+  // // segundos las abre.
+  // const planDeActividades = useMemo(() => {
+  //   const entradas: EntradaDelPlan[] = [];
+  //   if (!results || !userTestAnswers) return entradas;
+  //   const ahora = Date.now();
 
-    for (const mode of MODES) {
-      const modeStatus = recommendationStatus?.[mode];
-      if (!abreIntervencion(results[mode].level) || !modeStatus) continue;
+  //   for (const mode of MODES) {
+  //     const modeStatus = recommendationStatus?.[mode];
+  //     if (!abreIntervencion(results[mode].level) || !modeStatus) continue;
 
-      const recomendaciones = getRecommendationsForMode(
-        mode,
-        results[mode].level,
-        userTestAnswers
-      );
-      for (const rec of recomendaciones) {
-        const progreso = modeStatus.recommendationProgress?.[rec.id];
-        const totalDias = rec.days?.length ?? 0;
-        const enEspera =
-          progreso?.countdown !== null &&
-          progreso?.countdown !== undefined &&
-          !!progreso.countdownStartTime;
-        const momento = enEspera
-          ? momentoDeDesbloqueo(progreso!.countdownStartTime!)
-          : null;
-        const desbloqueo =
-          momento && momento.getTime() > ahora ? momento : null;
+  //     const recomendaciones = getRecommendationsForMode(
+  //       mode,
+  //       results[mode].level,
+  //       userTestAnswers
+  //     );
+  //     for (const rec of recomendaciones) {
+  //       const progreso = modeStatus.recommendationProgress?.[rec.id];
+  //       const totalDias = rec.days?.length ?? 0;
+  //       const enEspera =
+  //         progreso?.countdown !== null &&
+  //         progreso?.countdown !== undefined &&
+  //         !!progreso.countdownStartTime;
+  //       const momento = enEspera
+  //         ? momentoDeDesbloqueo(progreso!.countdownStartTime!)
+  //         : null;
+  //       const desbloqueo =
+  //         momento && momento.getTime() > ahora ? momento : null;
 
-        // Días terminados: durante la espera el día en curso ya está hecho,
-        // aunque `currentDay` no avance hasta que se abra el siguiente.
-        let diasHechos = 0;
-        if (progreso?.isCompleted) diasHechos = totalDias;
-        else if (progreso) {
-          diasHechos = enEspera ? progreso.currentDay : progreso.currentDay - 1;
-        }
+  //       // Días terminados: durante la espera el día en curso ya está hecho,
+  //       // aunque `currentDay` no avance hasta que se abra el siguiente.
+  //       let diasHechos = 0;
+  //       if (progreso?.isCompleted) diasHechos = totalDias;
+  //       else if (progreso) {
+  //         diasHechos = enEspera ? progreso.currentDay : progreso.currentDay - 1;
+  //       }
 
-        entradas.push({
-          clave: `${mode}-${rec.id}`,
-          mode,
-          indice: modeQuestions[mode].indexOf(rec.relatedQuestion),
-          recomendacion: rec,
-          estado: progreso?.isCompleted
-            ? "hecha"
-            : desbloqueo
-              ? "en-espera"
-              : "disponible",
-          desbloqueo,
-          diasHechos: Math.min(Math.max(diasHechos, 0), totalDias),
-          totalDias,
-        });
-      }
-    }
+  //       entradas.push({
+  //         clave: `${mode}-${rec.id}`,
+  //         mode,
+  //         indice: modeQuestions[mode].indexOf(rec.relatedQuestion),
+  //         recomendacion: rec,
+  //         estado: progreso?.isCompleted
+  //           ? "hecha"
+  //           : desbloqueo
+  //             ? "en-espera"
+  //             : "disponible",
+  //         desbloqueo,
+  //         diasHechos: Math.min(Math.max(diasHechos, 0), totalDias),
+  //         totalDias,
+  //       });
+  //     }
+  //   }
 
-    return entradas.sort(
-      (a, b) =>
-        MODES.indexOf(a.mode) - MODES.indexOf(b.mode) || a.indice - b.indice
-    );
-  }, [results, recommendationStatus, userTestAnswers]);
+  //   return entradas.sort(
+  //     (a, b) =>
+  //       MODES.indexOf(a.mode) - MODES.indexOf(b.mode) || a.indice - b.indice
+  //   );
+  // }, [results, recommendationStatus, userTestAnswers]);
 
-  // La actividad cuya tarjeta se está viendo.
-  const entradaVisible = useMemo(() => {
-    const indiceVisible =
-      recommendationStatus?.[currentMode]?.currentQuestionIndex ?? 0;
-    return (
-      planDeActividades.find(
-        (e) =>
-          e.mode === currentMode &&
-          e.indice ===
-            Math.min(
-              Math.max(indiceVisible, 0),
-              modeQuestions[currentMode].length - 1
-            )
-      ) ?? null
-    );
-  }, [planDeActividades, recommendationStatus, currentMode]);
+  // // La actividad cuya tarjeta se está viendo.
+  // const entradaVisible = useMemo(() => {
+  //   const indiceVisible =
+  //     recommendationStatus?.[currentMode]?.currentQuestionIndex ?? 0;
+  //   return (
+  //     planDeActividades.find(
+  //       (e) =>
+  //         e.mode === currentMode &&
+  //         e.indice ===
+  //           Math.min(
+  //             Math.max(indiceVisible, 0),
+  //             modeQuestions[currentMode].length - 1
+  //           )
+  //     ) ?? null
+  //   );
+  // }, [planDeActividades, recommendationStatus, currentMode]);
 
-  // La siguiente que se puede hacer ya, sin contar la que se ve: se busca
-  // hacia delante desde ella y se vuelve al principio al llegar al final.
-  const siguienteDisponible = useMemo(() => {
-    const desde = entradaVisible
-      ? planDeActividades.indexOf(entradaVisible)
-      : -1;
-    for (let paso = 1; paso <= planDeActividades.length; paso++) {
-      const entrada =
-        planDeActividades[(desde + paso) % planDeActividades.length];
-      if (entrada !== entradaVisible && entrada.estado === "disponible") {
-        return entrada;
-      }
-    }
-    return null;
-  }, [planDeActividades, entradaVisible]);
+  // // La siguiente que se puede hacer ya, sin contar la que se ve: se busca
+  // // hacia delante desde ella y se vuelve al principio al llegar al final.
+  // const siguienteDisponible = useMemo(() => {
+  //   const desde = entradaVisible
+  //     ? planDeActividades.indexOf(entradaVisible)
+  //     : -1;
+  //   for (let paso = 1; paso <= planDeActividades.length; paso++) {
+  //     const entrada =
+  //       planDeActividades[(desde + paso) % planDeActividades.length];
+  //     if (entrada !== entradaVisible && entrada.estado === "disponible") {
+  //       return entrada;
+  //     }
+  //   }
+  //   return null;
+  // }, [planDeActividades, entradaVisible]);
 
-  const irAActividad = useCallback(
-    (entrada: EntradaDelPlan) => {
-      setCurrentModeIndex(MODES.indexOf(entrada.mode));
-      if (
-        recommendationStatus?.[entrada.mode]?.currentQuestionIndex !==
-        entrada.indice
-      ) {
-        handleQuestionChange(entrada.mode, entrada.indice);
-      }
-      setListaAbierta(false);
-      llevarVistaALaTarjeta();
-    },
-    [recommendationStatus, handleQuestionChange, llevarVistaALaTarjeta]
-  );
+  // const irAActividad = useCallback(
+  //   (entrada: EntradaDelPlan) => {
+  //     setCurrentModeIndex(MODES.indexOf(entrada.mode));
+  //     if (
+  //       recommendationStatus?.[entrada.mode]?.currentQuestionIndex !==
+  //       entrada.indice
+  //     ) {
+  //       handleQuestionChange(entrada.mode, entrada.indice);
+  //     }
+  //     setListaAbierta(false);
+  //     llevarVistaALaTarjeta();
+  //   },
+  //   [recommendationStatus, handleQuestionChange, llevarVistaALaTarjeta]
+  // );
 
-  // "Continuar con mis ítems": el que se ve, si se puede hacer ya; si
-  // no, el siguiente disponible.
-  const continuarConElPlan = useCallback(() => {
-    if (entradaVisible?.estado === "disponible") irAActividad(entradaVisible);
-    else if (siguienteDisponible) irAActividad(siguienteDisponible);
-  }, [entradaVisible, siguienteDisponible, irAActividad]);
+  // // "Continuar con mis ítems": el que se ve, si se puede hacer ya; si
+  // // no, el siguiente disponible.
+  // const continuarConElPlan = useCallback(() => {
+  //   if (entradaVisible?.estado === "disponible") irAActividad(entradaVisible);
+  //   else if (siguienteDisponible) irAActividad(siguienteDisponible);
+  // }, [entradaVisible, siguienteDisponible, irAActividad]);
 
-  const alternarLista = useCallback(() => setListaAbierta((prev) => !prev), []);
+  // const alternarLista = useCallback(() => setListaAbierta((prev) => !prev), []);
+  // ── FIN PANEL OCULTO (3/4) ──
 
   // Botón "¡Felicitaciones!" de un dominio en nivel BAJO.
   // Una sola celebración por modo: después ya se ve el "¡Muy bien!", y el
@@ -1756,7 +1764,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
     return (
       <div className="max-w-2xl mx-auto p-4 sm:p-6">
         <div className="bg-red-100 border-l-4 border-red-500 p-3 sm:p-4 rounded">
-          <p className="text-red-700 text-sm sm:text-base">{error}</p>
+          <p className="text-red-700 text-xs sm:text-sm">{error}</p>
         </div>
       </div>
     );
@@ -1770,7 +1778,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
     Object.keys(recommendationStatus).length === 0
   ) {
     return (
-      <div className="text-center text-gray-700 text-sm sm:text-base">
+      <div className="text-center text-gray-700 text-xs sm:text-sm">
         Cargando resultados y recomendaciones...
       </div>
     );
@@ -1778,11 +1786,11 @@ export const ResultsDisplay = ({ userId }: Props) => {
 
   return (
     <div className="w-full px-2 sm:px-4">
-      <h1 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 text-ambar">
+      <h1 className="text-xl sm:text-2xl font-bold text-center mb-6 sm:mb-8 text-ambar">
         Resultados: conductas riesgosas
       </h1>
 
-      <div className="text-center text-base sm:text-lg font-bold mb-4 sm:mb-6 bg-white rounded-lg border border-gray-300 p-3 sm:p-4 shadow-sm w-full">
+      <div className="text-center text-sm sm:text-base font-bold mb-4 sm:mb-6 bg-white rounded-lg border border-gray-300 p-3 sm:p-4 shadow-sm w-full">
         Total de conductas riesgosas&nbsp;&nbsp;
         <span className={getLevelColor(total.level)}>{total.level}</span>
         <span className="font-normal">
@@ -1790,8 +1798,9 @@ export const ResultsDisplay = ({ userId }: Props) => {
         </span>
       </div>
 
-      {/* Panel de progreso, fijo arriba mientras quede algo por hacer. Va
-          antes del perfil para que se vea al entrar, sin bajar. */}
+      {/* ── PANEL OCULTO (4/4) ──
+          Panel de progreso, fijo arriba mientras quede algo por hacer. Va
+          antes del perfil para que se vea al entrar, sin bajar.
       {!sinPlan && !programaCompleto && planDeActividades.length > 0 && (
         <div ref={panelDelPlanRef} className="sticky top-0 z-30 mb-4 sm:mb-6 pt-1">
           <PanelDelPlan
@@ -1804,6 +1813,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
           />
         </div>
       )}
+      ── FIN PANEL OCULTO (4/4) ── */}
 
       {/* Medallas: una por cada dominio, solo si ninguno salió en riesgo. Se
           quedan a la vista en cada visita; el sonido y el confeti, solo la
@@ -1813,10 +1823,10 @@ export const ResultsDisplay = ({ userId }: Props) => {
           <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 shadow-md ring-4 ring-yellow-200">
             <Medal size={44} className="text-white" aria-hidden="true" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-amber-900 mb-2">
+          <h2 className="text-lg sm:text-xl font-bold text-amber-900 mb-2">
             {medallas.length === 1 ? "¡Medalla de logro!" : "¡Medallas de logro!"}
           </h2>
-          <ul className="space-y-1 text-amber-900 text-sm sm:text-base">
+          <ul className="space-y-1 text-amber-900 text-xs sm:text-sm">
             {medallas.map(({ mode, antes, ahora }) => (
               <li key={mode}>
                 {antes ? (
@@ -1833,7 +1843,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-amber-800 text-sm sm:text-base">
+          <p className="mt-3 text-amber-800 text-xs sm:text-sm">
             {medallas.some(({ antes }) => antes)
               ? "Tu esfuerzo con las actividades dio resultado. ¡Sigue así!"
               : "¡Felicitaciones! Sigue cuidándote."}
@@ -1851,10 +1861,10 @@ export const ResultsDisplay = ({ userId }: Props) => {
         // Sin actividades que seguir: o ningún dominio salió en riesgo, o el
         // programa de los que sí salieron aún no está cargado.
         <div className="mt-8 p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl font-bold mb-3 text-ambar">
+          <h2 className="text-xl font-bold mb-3 text-ambar">
             Gracias por tu valiosa participación
           </h2>
-          <p className="text-gray-700 text-base">
+          <p className="text-gray-700 text-sm">
             {hayDominioEnRiesgo
               ? "Tus respuestas quedaron registradas. Si sientes que alguna de estas situaciones te está afectando, no dudes en buscar el apoyo de un profesional de la salud."
               : "Ninguno de los dominios salió en nivel alto, así que no se te asignan actividades. Sigue cuidándote. Éxitos."}
@@ -1862,10 +1872,10 @@ export const ResultsDisplay = ({ userId }: Props) => {
         </div>
       ) : areAllModesCompleted() && hasRetakenTest ? (
         <div className="mt-8 p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl font-bold mb-3 text-ambar">
+          <h2 className="text-xl font-bold mb-3 text-ambar">
             Gracias por tu valiosa participación
           </h2>
-          <p className="text-gray-700 text-base">
+          <p className="text-gray-700 text-sm">
             Gracias por tu esfuerzo en este segundo intento. Aunque los
             resultados no fueron los más óptimos, recuerda que siempre hay
             oportunidades para seguir cuidándote. ¡Confía en ti y continúa
@@ -1874,7 +1884,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
         </div>
       ) : (
         <>
-          <h2 className="text-2xl sm:text-3xl font-bold text-center mt-6 mb-4 sm:mb-6 text-ambar">
+          <h2 className="text-xl sm:text-2xl font-bold text-center mt-6 mb-4 sm:mb-6 text-ambar">
             Orientaciones y recomendaciones a seguir
           </h2>
 
@@ -1912,101 +1922,94 @@ export const ResultsDisplay = ({ userId }: Props) => {
                 );
               })}
             </div>
-            <p className="text-center text-gray-700 text-xs sm:text-sm">
+            <p className="text-center text-gray-700 text-[11px] sm:text-xs">
               Dominio {currentModeIndex + 1} de {MODES.length}:{" "}
               {MODE_LABELS[currentMode]}
             </p>
           </div>
 
-          {/* Cuadro de orientaciones, con los seis dominios y su
-              interpretación. Los dominios en riesgo llevan a sus actividades
-              con "Seguir orientaciones"; los de nivel BAJO llevan un
-              "¡Felicitaciones!" que celebra al pulsarlo. Los de nivel MEDIO no
-              llevan ninguno de los dos: no tienen actividades, pero celebrar
-              un riesgo medio sería un mensaje equivocado. */}
+          {/* Cuadro de orientaciones: una tarjeta compacta por dominio, en
+              cuadrícula —las seis en una fila en pantallas anchas, una debajo
+              de otra en el celular—. La interpretación de cada nivel no va
+              aquí: ya está en la tabla del perfil. Los dominios en riesgo
+              llevan a sus actividades con "Seguir orientaciones"; los de nivel
+              BAJO llevan un "¡Felicitaciones!" que celebra al pulsarlo. Los de
+              nivel MEDIO no llevan ninguno de los dos: no tienen actividades,
+              pero celebrar un riesgo medio sería un mensaje equivocado. */}
           <div className="mb-4 sm:mb-6 bg-white rounded-lg shadow-md p-3 sm:p-5">
-            <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-3">
+            <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-1">
               Orientaciones
             </h3>
-            <ul className="space-y-3">
+            {/* La indicación es la misma para todos los dominios en riesgo:
+                va una sola vez aquí, no repetida en cada tarjeta. */}
+            {MODES.some((mode) => (pendientesPorModo[mode] ?? 0) > 0) && (
+              <p className="text-gray-800 text-xs sm:text-sm">
+                Para reducir estas conductas debes presionar{" "}
+                <strong>Seguir orientaciones</strong> y cumplir con las
+                actividades programadas.
+              </p>
+            )}
+            <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
               {MODES.map((mode) => {
                 const { level } = results[mode];
                 const nombre = MODE_LABELS[mode];
                 const enRiesgo = abreIntervencion(level);
-                const interpretacion = interpretacionDeDominio(mode, level);
                 const pendientes = pendientesPorModo[mode] ?? 0;
-                const { todasEnEspera, proximoDesbloqueo } =
-                  navegacionPendientes[mode];
+                // Un dominio en riesgo con todas sus actividades hechas pasa
+                // a verde: el rojo pedía hacer algo que ya está hecho.
+                const completado = enRiesgo && pendientes === 0;
                 return (
                   <li
                     key={mode}
-                    className={`rounded-md border-l-4 p-3 ${
-                      level === "ALTO"
+                    className={`flex flex-col rounded-md border-l-4 p-3 ${
+                      completado
+                        ? "border-green-600 bg-green-100"
+                        : level === "ALTO"
                         ? "border-red-500 bg-red-50"
                         : level === "MEDIO"
                           ? "border-yellow-500 bg-yellow-50"
                           : "border-green-500 bg-green-50"
                     }`}
                   >
-                    <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <strong className="text-gray-900 text-sm sm:text-base">
-                        {nombre}
-                      </strong>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-medium ${getLevelClass(
-                          level
-                        )}`}
-                      >
-                        {level}
-                      </span>
-                    </div>
-                    {interpretacion && (
-                      <p className="text-gray-700 text-sm sm:text-base">
-                        {interpretacion.description}
-                      </p>
-                    )}
+                    {/* Sin la etiqueta del nivel: ya la da el color de la
+                        tarjeta y figura en la tabla del perfil. */}
+                    <strong className="text-gray-900 text-xs leading-snug">
+                      {nombre}
+                    </strong>
 
                     {enRiesgo ? (
                       pendientes > 0 ? (
-                        <>
-                          <p className="mt-2 text-gray-800 text-sm sm:text-base">
-                            Para reducir estas conductas debes presionar{" "}
-                            <strong>Seguir orientaciones</strong> y cumplir con
-                            las actividades programadas.
-                          </p>
-                          {todasEnEspera && proximoDesbloqueo && (
-                            <p className="mt-1 text-gray-600 text-xs sm:text-sm">
-                              La próxima actividad se desbloquea a las{" "}
-                              {formatearDesbloqueo(proximoDesbloqueo)}.
-                            </p>
-                          )}
+                        // mt-auto: el botón queda al pie de la tarjeta, a la
+                        // misma altura en todas las de la fila. La hora de
+                        // desbloqueo no va aquí: la da el panel de arriba.
+                        <div className="mt-auto pt-3">
                           <button
                             type="button"
                             onClick={() => seguirOrientaciones(mode)}
-                            className="mt-3 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors text-sm font-medium"
+                            className="w-full px-3 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors text-xs font-medium"
                           >
                             Seguir orientaciones
                           </button>
-                        </>
+                        </div>
                       ) : (
-                        <p className="mt-2 text-green-700 text-sm sm:text-base font-medium">
+                        <p className="mt-2 text-green-900 text-[11px] sm:text-xs font-semibold">
                           ✓ Completaste todas las actividades de este dominio.
                         </p>
                       )
                     ) : level === "BAJO" ? (
-                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <div className="mt-auto pt-3 flex flex-wrap items-center gap-2">
                         <button
                           type="button"
                           onClick={() => felicitar(mode)}
                           disabled={felicitados[mode]}
-                          className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors text-sm font-medium disabled:opacity-60 disabled:cursor-default disabled:hover:bg-green-600"
+                          className="w-full px-3 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors text-xs font-medium disabled:opacity-60 disabled:cursor-default disabled:hover:bg-green-600"
                         >
                           ¡Felicitaciones!
                         </button>
                         {felicitados[mode] && (
                           <span
                             role="status"
-                            className="text-green-700 font-bold text-base sm:text-lg"
+                            className="w-full text-center text-green-700 font-bold text-xs sm:text-sm"
                           >
                             ¡Muy bien!
                           </span>
@@ -2022,41 +2025,29 @@ export const ResultsDisplay = ({ userId }: Props) => {
           {currentModeData && currentModeStatus && (
             <div
               ref={tarjetaDelModoRef}
-              className="bg-white p-4 sm:p-6 rounded-lg shadow-lg w-full mb-4 sm:mb-6 scroll-mt-4"
+              className="bg-white p-3 sm:p-4 rounded-lg shadow-lg w-full mb-3 sm:mb-4 scroll-mt-4"
             >
-              <h3 className="text-lg sm:text-xl mb-3 sm:mb-4">
-                {MODE_LABELS[currentMode]}
-              </h3>
-
-              <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-sm sm:text-base">
-                    Nivel:
-                  </span>
-                  <span
-                    className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${getLevelClass(
-                      currentModeData.level
-                    )}`}
-                  >
-                    {currentModeData.level}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="font-medium text-sm sm:text-base">
-                    Puntuación:
-                  </span>
-                  <span className="text-sm sm:text-base">
-                    {currentModeData.score} / {currentModeData.max}
-                  </span>
-                </div>
+              {/* Nombre y nivel en una sola línea. La puntuación no va aquí:
+                  ya figura en la tabla del perfil. */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+                <h3 className="text-sm sm:text-base font-semibold">
+                  {MODE_LABELS[currentMode]}
+                </h3>
+                <span
+                  className={`px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-medium ${getLevelClass(
+                    currentModeData.level
+                  )}`}
+                >
+                  {currentModeData.level}
+                </span>
               </div>
 
               {!abreIntervencion(currentModeData.level) ? (
                 // Fuera del nivel que abre plan no hay actividades: se muestra
                 // la interpretación, si está cargada, y nada más.
                 interpretacionDeDominio(currentMode, currentModeData.level) && (
-                  <div className="mt-3 sm:mt-4 p-3 sm:p-4 bg-white rounded-md">
-                    <p className="text-gray-700 text-sm sm:text-base">
+                  <div className="mt-1">
+                    <p className="text-gray-700 text-xs sm:text-sm">
                       {
                         interpretacionDeDominio(currentMode, currentModeData.level)
                           ?.description
@@ -2066,7 +2057,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
                 )
               ) : (
                 <div>
-                  <p className="mb-4 text-sm sm:text-base">{PLAN_INVITACION}</p>
+                  <p className="mb-2 text-xs text-gray-700">{PLAN_INVITACION}</p>
 
                   {(() => {
                     const progress = calculateRealProgress(currentMode);
@@ -2112,8 +2103,8 @@ export const ResultsDisplay = ({ userId }: Props) => {
                         ))}
                     </>
                   ) : (
-                    <div className="bg-green-100 border border-green-400 text-green-700 px-3 sm:px-4 py-3 rounded relative mb-4">
-                      <p className="text-sm sm:text-base">
+                    <div className="bg-green-100 border border-green-400 text-green-700 px-3 py-2 rounded relative">
+                      <p className="text-xs sm:text-sm">
                         ¡Has completado todas las actividades de este dominio!
                       </p>
                     </div>
@@ -2123,12 +2114,15 @@ export const ResultsDisplay = ({ userId }: Props) => {
             </div>
           )}
 
-          {/* Navegación entre dominios */}
-          <div className="flex flex-col sm:flex-row justify-between items-center mb-4 sm:mb-6 space-y-3 sm:space-y-0">
+          {/* Navegación entre dominios. Los dos botones van siempre uno al
+              lado del otro, también en el celular, donde se reparten el
+              ancho a medias; el aviso del dominio pasa a una línea propia
+              debajo de ellos. */}
+          <div className="flex flex-wrap justify-between items-center mb-4 gap-2">
             <button
               onClick={handlePrevMode}
               disabled={currentModeIndex === 0}
-              className={`w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
+              className={`order-1 flex-1 sm:flex-none px-3 sm:px-6 py-2 rounded-lg font-medium transition-colors text-xs sm:text-sm ${
                 currentModeIndex === 0
                   ? "bg-gray-400 text-gray-200 cursor-not-allowed"
                   : "bg-azul text-white hover:bg-azul-oscuro"
@@ -2137,13 +2131,13 @@ export const ResultsDisplay = ({ userId }: Props) => {
               Dominio anterior
             </button>
 
-            <div className="text-center text-gray-700 text-xs sm:text-sm">
+            <div className="order-3 sm:order-2 w-full sm:w-auto text-center text-gray-700 text-[11px] sm:text-xs">
               {/* El mensaje habla solo de ESTE dominio. Decía "Modo completado -
                   Puedes continuar", y con un aviso de pendientes justo encima
                   se leía como "ya has terminado todo": es la misma señal falsa
                   de remate que hacía creer el programa acabado. */}
               {isCurrentModeCompleted() ? (
-                <div className="mb-2">
+                <div>
                   <span className="text-green-700">
                     ✓ Este dominio no tiene actividades pendientes
                   </span>
@@ -2154,7 +2148,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
             <button
               onClick={handleNextMode}
               disabled={currentModeIndex === MODES.length - 1}
-              className={`w-full sm:w-auto px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
+              className={`order-2 sm:order-3 flex-1 sm:flex-none px-3 sm:px-6 py-2 rounded-lg font-medium transition-colors text-xs sm:text-sm ${
                 currentModeIndex === MODES.length - 1
                   ? "bg-gray-400 text-gray-200 cursor-not-allowed"
                   : "bg-azul text-white hover:bg-azul-oscuro"
@@ -2167,7 +2161,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
           {/* Botón para repetir el test cuando todo esté completo */}
           {areAllModesCompleted() && hasRetakenTest === false && (
             <div className="mt-6 sm:mt-8 text-center">
-              <div className="p-4 sm:p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto mb-4 sm:mb-6 space-y-3 text-gray-700 text-sm sm:text-base">
+              <div className="p-4 sm:p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto mb-4 sm:mb-6 space-y-3 text-gray-700 text-xs sm:text-sm">
                 {SPEECH_FINALIZACION.map((parrafo, i) => (
                   <p key={i}>{parrafo}</p>
                 ))}
@@ -2177,7 +2171,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
                   acaba de cumplirla. */}
               <button
                 onClick={handleResetTest}
-                className="bg-azul text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg hover:bg-azul-oscuro transition-colors text-base sm:text-lg font-medium"
+                className="bg-azul text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg hover:bg-azul-oscuro transition-colors text-sm sm:text-base font-medium"
               >
                 Realizar Test Otra Vez
               </button>
@@ -2189,10 +2183,10 @@ export const ResultsDisplay = ({ userId }: Props) => {
       {showFeedbackModal && currentFeedbackRec && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 sm:p-4 z-50">
           <div className="bg-white p-4 sm:p-6 rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
-            <h3 className="text-lg sm:text-xl font-bold mb-1">
+            <h3 className="text-base sm:text-lg font-bold mb-1">
               Retroalimentación
             </h3>
-            <p className="text-sm text-gray-600 mb-3 sm:mb-4">
+            <p className="text-xs text-gray-600 mb-3 sm:mb-4">
               {questionText(currentFeedbackRec.relatedQuestion)}
             </p>
             {currentFeedbackRec.feedbackQuestions?.map((q) => {
@@ -2206,7 +2200,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
                     sinResponder ? "border border-red-300 bg-red-50 p-2" : ""
                   }`}
                 >
-                  <p className="font-medium mb-2 text-sm sm:text-base">
+                  <p className="font-medium mb-2 text-xs sm:text-sm">
                     {q.question}
                   </p>
                   <div className="flex space-x-4">
@@ -2219,7 +2213,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
                         checked={feedbackAnswers[q.key] === true}
                         onChange={() => handleFeedbackSubmit(q.key, true)}
                       />
-                      <span className="ml-2 text-sm sm:text-base">Sí</span>
+                      <span className="ml-2 text-xs sm:text-sm">Sí</span>
                     </label>
                     <label className="inline-flex items-center">
                       <input
@@ -2230,7 +2224,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
                         checked={feedbackAnswers[q.key] === false}
                         onChange={() => handleFeedbackSubmit(q.key, false)}
                       />
-                      <span className="ml-2 text-sm sm:text-base">No</span>
+                      <span className="ml-2 text-xs sm:text-sm">No</span>
                     </label>
                   </div>
                 </div>
@@ -2245,7 +2239,7 @@ export const ResultsDisplay = ({ userId }: Props) => {
               ) && (
               <div
                 role="alert"
-                className="mt-2 rounded-md border-l-4 border-red-500 bg-red-50 p-3 text-sm text-red-800"
+                className="mt-2 rounded-md border-l-4 border-red-500 bg-red-50 p-3 text-xs text-red-800"
               >
                 Por favor, responde a todas las preguntas de retroalimentación
                 antes de continuar.
@@ -2255,14 +2249,14 @@ export const ResultsDisplay = ({ userId }: Props) => {
               <button
                 onClick={handleCloseFeedbackModal}
                 disabled={enviandoRetroalimentacion}
-                className="px-3 sm:px-4 py-2 bg-gray-300 rounded-md hover:bg-gray-400 transition-colors text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 sm:px-4 py-2 bg-gray-300 rounded-md hover:bg-gray-400 transition-colors text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Cerrar
               </button>
               <button
                 onClick={submitAllFeedback}
                 disabled={enviandoRetroalimentacion}
-                className="px-3 sm:px-4 py-2 bg-azul text-white rounded-md hover:bg-azul-oscuro transition-colors text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 sm:px-4 py-2 bg-azul text-white rounded-md hover:bg-azul-oscuro transition-colors text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {enviandoRetroalimentacion
                   ? "Enviando…"

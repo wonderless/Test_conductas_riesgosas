@@ -163,13 +163,14 @@ describe("ResultsDisplay", () => {
     const [bloque] = primera.cuerpo;
     expect(bloque.tipo === "parrafo" && screen.getByText(bloque.texto)).toBeTruthy();
 
-    // En Orientaciones cada dominio muestra la interpretación de su nivel:
-    // sustancias la del ALTO y el resto, todo en 0, la del BAJO.
+    // La interpretación de cada nivel sale una sola vez, en la tabla del
+    // perfil —no en las tarjetas de Orientaciones—: sustancias la del ALTO y
+    // el resto, todo en 0, la del BAJO.
     expect(
-      screen.getAllByText(MODE_INTERPRETATIONS.sustancias!.ALTO!.description).length
-    ).toBeGreaterThan(0);
+      screen.getAllByText(MODE_INTERPRETATIONS.sustancias!.ALTO!.description)
+    ).toHaveLength(1);
     expect(
-      screen.getAllByText(MODE_INTERPRETATIONS.finanzas!.BAJO!.description).length
-    ).toBeGreaterThan(0);
+      screen.getAllByText(MODE_INTERPRETATIONS.finanzas!.BAJO!.description)
+    ).toHaveLength(1);
   });
 });

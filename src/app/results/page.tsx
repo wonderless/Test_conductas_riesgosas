@@ -41,7 +41,7 @@ export default function Results() {
           title="Cerrar Sesión"
         >
           <LogOut size={20} />
-          <span className="text-sm">Cerrar Sesión</span>
+          <span className="text-xs">Cerrar Sesión</span>
         </button>
       </div>
 

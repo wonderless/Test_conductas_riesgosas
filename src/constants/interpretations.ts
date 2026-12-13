@@ -7,11 +7,8 @@
 // palabra por palabra: son las definiciones de los autores y el administrador
 // las cita tal cual.
 //
-// Faltan, porque el documento no los trae:
-//   · Los tres niveles del dominio de autoagresión (Respuestas Autoagresivas e
-//     Intolerancia al Malestar): el documento pasa directo a sus ítems.
-//   · La interpretación del total de conductas riesgosas.
-// Donde falta, la pantalla muestra el puntaje y el nivel sin texto debajo.
+// Falta, porque el documento no la trae, la interpretación del total de
+// conductas riesgosas: la pantalla muestra su puntaje y nivel sin texto debajo.
 import type { Level } from "@/lib/scoring"
 import type { Mode } from "@/constants/questions"
 
@@ -96,6 +93,20 @@ export const MODE_INTERPRETATIONS: Partial<
     ALTO: {
       description:
         "Existe una grave desorganización financiera e impulsividad económica que compromete la continuidad de sus estudios, su alimentación y su estabilidad patrimonial. Para corregir estas conductas, deberá realizar las siguientes actividades:",
+    },
+  },
+  autoagresion: {
+    BAJO: {
+      description:
+        "El evaluado demuestra habilidades funcionales de regulación emocional y tolerancia a la frustración, afrontando las crisis académicas o personales sin recurrir a conductas autolesivas ni al aislamiento extremo. Se recomienda continuar fortaleciendo sus estrategias saludables de manejo del estrés, mantener una relación equilibrada con la alimentación y preservar la comunicación abierta con sus redes de apoyo.",
+    },
+    MEDIO: {
+      description:
+        "Se observan dificultades ocasionales para tolerar el malestar emocional intenso, manifestadas en episodios puntuales de aislamiento social, desregulación alimentaria o impulsos autodestructivos ante situaciones de alta frustración. Se sugiere aplicar técnicas breves de calma fisiológica y distracción saludable frente a emociones agudas, evitar el encierro prolongado y compartir lo que siente con personas de confianza antes de que el malestar escale.",
+    },
+    ALTO: {
+      description:
+        "Existe un patrón crítico de desregulación emocional e intolerancia al malestar que se expresa mediante conductas autoagresivas, ingesta riesgosa de medicamentos, aislamiento absoluto o purgas alimentarias, comprometiendo gravemente su integridad física y psicológica. Para contener estas conductas de inmediato y fortalecer su seguridad personal, deberá realizar las siguientes actividades durante los próximos días:",
     },
   },
 }
