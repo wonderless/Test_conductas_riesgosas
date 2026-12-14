@@ -1,4 +1,7 @@
-# Programa de evaluación y orientación de conductas riesgosas
+# Allin Ñam: Un aplicativo para medir y reducir conductas riesgosas en universitarios peruanos y mexicanos de pregrado
+
+Versión 1.0. El nombre, el subtítulo y la versión viven en
+`src/constants/programa.ts`; la versión sale como pie de la página inicial.
 
 Aplicación web que permite a estudiantes universitarios medir con qué
 frecuencia incurren en conductas de riesgo, en seis dominios, y recibir a cambio
@@ -23,8 +26,9 @@ panel del administrador y exportación a Excel.
 El programa de intervención está cargado desde el documento *Recomendaciones -
 Conductas Riesgosas Revisado y aportes Dr. Grajeda*: los planes de dos días de
 los 26 ítems, con sus preguntas de retroalimentación
-(`src/constants/recommendations.ts`), y la interpretación de cada nivel por
-dominio (`src/constants/interpretations.ts`).
+(`src/constants/recommendations.ts`), y la interpretación de cada nivel en los
+seis dominios (`src/constants/interpretations.ts`). La del dominio de
+autoagresión llegó en una versión posterior del documento.
 
 El documento no trae, y por tanto siguen sin texto:
 
@@ -41,9 +45,9 @@ Queda pendiente además, para que lo decida el equipo:
 - Los textos provisionales de la pantalla de resultados —agradecimiento, fin
   de programa, segundo intento— los escribió el equipo técnico y conviene que
   los revise el equipo de psicología.
-- La lista de autores del panel del participante
-  (`src/components/dashboard/User/UserDashboard.tsx`) está por confirmar; el
-  documento de la escala solo dice "Grajeda et al.".
+
+La lista de autores del panel del participante está en
+`src/components/dashboard/User/UserDashboard.tsx`.
 
 ## Stack
 
@@ -234,6 +238,14 @@ ALTO llevan *Seguir orientaciones*, que abre la actividad pendiente. Los que
 están en BAJO llevan *¡Felicitaciones!*, que lanza confeti. Los de nivel MEDIO
 no llevan ninguno de los dos: no tienen actividades, y celebrar un riesgo medio
 sería un mensaje equivocado.
+
+### Diseño de la pantalla de resultados
+
+La pantalla de resultados usa tipografía y márgenes compactos (`text-xs` en el
+celular y `text-sm` desde `sm`) para que el perfil, las orientaciones y las
+actividades quepan sin tanto desplazamiento. Los botones de las orientaciones van
+siempre uno al lado del otro y en el celular se reparten el ancho, en lugar de
+apilarse.
 
 ## Los dos intentos del test
 

@@ -14,6 +14,7 @@ import {
 import { LogOut } from "lucide-react";
 import { CONSIGNA } from "@/constants/questions";
 import { reproducirEfecto } from "@/lib/sonido";
+import { TituloDelPrograma } from "@/components/TituloDelPrograma";
 
 const UserDashboard = () => {
   const router = useRouter();
@@ -99,21 +100,28 @@ const UserDashboard = () => {
         </button>
       </div>
 
-      <h1 className="text-center text-2xl font-bold mb-4 text-ambar">
-        Programa de evaluación y orientación de conductas riesgosas
-      </h1>
+      <TituloDelPrograma className="mb-4" />
 
       <div className="mb-4 text-center">
         <h2 className="text-lg font-semibold">AUTORES:</h2>
         {[
           "Alex Grajeda-Montalvo",
-          "Ashley Arteaga",
-          "Eliane Aynaya",
-          "Alexa Casas",
-          "Joao Salvador",
-          "Manuel Sosa",
-          "Aragon Tafur",
-          "Yasmin Castillo",
+          "William Montgomery Urday",
+          "Alberto Quintana Peña",
+          "Fredrik Lukar Vidal",
+          "Carmela Malaver Soto",
+          "Shirley Ore Sandoval",
+          "Lilian Lipe Camero",
+          "Ashley Arteaga Torres",
+          "Aragon Tafur Arzapalo",
+          "Manuel Sosa Lupuche",
+          "Yasmin Castillo Guevara",
+          "Ada Mejia Mory",
+          "Milene García Rejas",
+          "Mack Matos Antaurco",
+          "Keren Pejerrey Rivas",
+          "Raquel Tello Flores",
+          "Ruben Toro Reque",
         ].map((autor) => (
           <p key={autor}>{autor}</p>
         ))}

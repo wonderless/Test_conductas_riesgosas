@@ -1,17 +1,13 @@
 'use client';
 import Link from 'next/link';
+import { TituloDelPrograma } from '@/components/TituloDelPrograma';
 
 export default function HomePage() {
   return (
     <div className="min-h-screen w-full bg-crema flex flex-col items-center justify-center p-4">
-      {/* El título es largo, así que la fuente escala con el ancho en lugar de
-          quedarse fija: a 48px (text-5xl) ocupaba media pantalla en escritorio
-          y siete líneas en un teléfono. max-w-3xl evita además que se estire a
-          todo lo ancho en monitores grandes, donde una línea tan larga cuesta
-          de leer. */}
-      <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-8 md:mb-12 text-ambar max-w-3xl">
-        Programa de evaluación y orientación de conductas riesgosas
-      </h1>
+      {/* max-w-3xl evita que el título se estire a todo lo ancho en monitores
+          grandes, donde una línea tan larga cuesta de leer. */}
+      <TituloDelPrograma className="mb-8 md:mb-12 max-w-3xl" />
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md mb-8">
         <h2 className="text-xl font-bold text-center mb-4 text-ambar">Acceso de Usuarios</h2>
         

@@ -7,11 +7,12 @@
 //     Web Audio API. Es el logro más pequeño y el más repetido: un sonido
 //     corto y discreto que no canse a la trigésima vez.
 //   · Efectos grabados, en public/sonidos/, para los momentos que el
-//     documento "Nuevos cambios" pide distinguir: la alerta de un modo bajo,
-//     la ovación al culminar un día, la campana de la retroalimentación y la
-//     sonido de ganador de la medalla. Son de Pixabay (licencia libre, sin atribución
-//     obligatoria); la alerta y la ovación están recortadas a unos segundos,
-//     porque los originales duran 23 y 30.
+//     documento "Nuevos cambios" pide distinguir: la alerta de un dominio en
+//     ALTO, la ovación al culminar un día, la campana de la retroalimentación y
+//     el sonido de ganador de la medalla. Casi todos son de Pixabay (licencia
+//     libre, sin atribución obligatoria); la alerta es "Alarm 1 with
+//     reverberation" de freesound_community. La alerta y la ovación están
+//     recortadas a 7 segundos y a unos pocos, porque los originales duran 16 y 30.
 //   · El sonido de cierre, corto, que suena una vez al aparecer el mensaje
 //     final, al terminar todas las actividades.
 //

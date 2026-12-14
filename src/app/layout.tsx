@@ -7,7 +7,7 @@ import Redirect from '@/components/auth/Redirect';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Test de conductas riesgosas',
+  title: 'Allin Ñam',
   description: 'Evaluación de conductas riesgosas en estudiantes universitarios',
 };
 

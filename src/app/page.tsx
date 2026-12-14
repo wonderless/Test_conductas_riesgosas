@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { hasAcceptedTerms, setTermsAccepted } from "@/lib/terms";
 import { reproducirEfecto } from "@/lib/sonido";
+import { TituloDelPrograma, PieDeVersion } from "@/components/TituloDelPrograma";
 
 export default function ConsentPage() {
   // Arranca marcada si la persona ya aceptó antes: al volver a "/" no tiene
@@ -34,9 +35,7 @@ export default function ConsentPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen w-full px-4 py-10">
       <div className="w-full max-w-lg bg-white text-gray-900 rounded-2xl shadow-xl p-6 sm:p-8">
-        <h1 className="text-xl sm:text-2xl font-bold text-center mb-6 text-ambar">
-          Programa de evaluación y orientación de conductas riesgosas
-        </h1>
+        <TituloDelPrograma className="mb-6" />
 
         <h2 className="text-sm font-semibold uppercase tracking-wide mb-2 text-center">
           Términos y condiciones
@@ -88,6 +87,8 @@ export default function ConsentPage() {
           {isChecked ? "Continuar" : "Marque la casilla para continuar"}
         </button>
       </div>
+
+      <PieDeVersion />
     </div>
   );
 }
